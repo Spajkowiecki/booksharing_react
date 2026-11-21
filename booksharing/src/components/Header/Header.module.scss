@@ -1,1 +1,51 @@
-@use "../../_variables.scss" as *;
+@import "../../styles/abstracts/colors.scss";
+@import "../../styles/abstracts/typography.scss";
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+
+  background: linear-gradient(45deg, rgb(233, 233, 233), rgb(222, 222, 222));
+}
+
+.account {
+  display: flex;
+  gap: 1rem;
+}
+
+.loginLink {
+  padding: 10px 20px;
+
+  border-radius: 5px;
+  font-size: $font-size-medium;
+  font-weight: 700;
+  background-color: $primary-link-color;
+  color: $primary-font-color-dark;
+  transition: background-color 0.3s ease;
+
+  &:hover {
+    background-color: $primary-link-hover-color;
+  }
+}
+
+.registerLink {
+  padding: 10px 20px;
+
+  border-radius: 5px;
+  font-size: $font-size-medium;
+  font-weight: 700;
+  background-color: "currentColor";
+  color: $primary-link-color;
+
+  border-radius: 5px;
+  border: 2px solid $primary-link-color;
+
+  &:hover {
+    background-color: $primary-link-color;
+    color: $primary-font-color-dark;
+  }
+}
+
+

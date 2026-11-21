@@ -1,12 +1,31 @@
+import React, { useState } from "react";
 import styles from "./Header.module.scss";
-import HeaderPublic from "./HeaderPublic/HeaderPublic";
+import HeaderPublic from "../HeaderPublic/HeaderPublic";
+import HeaderUser from "../HeaderUser/HeaderUser";
+import Logotype from "../Logotype/Logotype";
+import { Link, NavLink } from "react-router-dom";
 
-export default function Header() {
+/* Header component */
+function Header() {
+  const [isLoggedIn, setIsLoggedIn] = useState(false); // State to track if the user is logged in
+  /* Render Header component */
   return (
-    <>
-      <div className={styles.wrapper}>
-        <HeaderPublic />
+    <div className={styles.header}>
+      <NavLink to="/">
+        <Logotype />
+      </NavLink>
+      {isLoggedIn ? <HeaderUser /> : <HeaderPublic />}
+      <div className={styles.account}>
+        <Link className={styles.registerLink} to="/register">
+          SIGN UP
+        </Link>
+        <Link className={styles.loginLink} to="/login">
+          LOGIN
+        </Link>
       </div>
-    </>
+    </div>
   );
 }
+
+/* Export Header component */
+export default Header;

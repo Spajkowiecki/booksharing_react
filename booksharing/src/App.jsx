@@ -6,8 +6,9 @@ import Catalogue from "./pages/Catalogue/Catalogue";
 import MySharings from "./pages/MySharings/MySharings";
 import Favorites from "./pages/Favorites/Favorites";
 import Profile from "./pages/Profile/Profile";
-// import Content from "./components/Content/Content";
 import Header from "./components/Header/Header";
+import Contact from "./pages/Contact/Contact";
+import About from "./pages/About/About";
 
 export default function App() {
   return (
@@ -22,6 +23,8 @@ export default function App() {
           <Route path="/favorites" element={<Favorites />} />
           <Route path="/profile" element={<Profile />} />
           <Route path="/settings" element={<Settings />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/about" element={<About />} />
         </Routes>
       </BrowserRouter>
     </>

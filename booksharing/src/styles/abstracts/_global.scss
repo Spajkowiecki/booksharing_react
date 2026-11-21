@@ -1,0 +1,10 @@
+@import "./_resets.scss";
+@import "./_typography.scss";
+@import "./colors.scss";
+
+body {
+  font-family: $font-family-primary;
+  font-size: $font-size-medium;
+  font-weight: 400;
+  color: $primary-font-color-light;
+}

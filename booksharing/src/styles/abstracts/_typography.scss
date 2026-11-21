@@ -1,0 +1,22 @@
+// ==========================================
+// TYPOGRAFIA
+// ==========================================
+// Ten plik zawiera zmienne typograficzne, które definiują rozmiary czcionek i rodziny czcionek używane w aplikacji. Zmienne te są używane w całym projekcie, aby zapewnić spójność typograficzną i ułatwić zarządzanie stylami tekstu.
+
+$font-size-small: 0.875rem; // 14px // Ten font jest używany w przyciskach, inputach, placeholderach, podtytułach i opisach
+$font-size-medium: 1rem; // 16px // Ten font jest używany w nagłówkach (h1, h2), linkach w menu, logo "Book", tekście przycisków OAuth, tekście drugorzędnym i w placeholderach
+$font-size-large: 1.125rem; // 18px // Ten font jest używany w nagłówkach (h1, h2), linkach w menu, logo "Book", tekście przycisków OAuth, tekście drugorzędnym i w placeholderach
+
+$font-family-primary: "Inter", sans-serif; // Główny font dla całej aplikacji
+$font-family-secondary: "Poppins", sans-serif; // Font dla nagłówków i akcentów
+
+//Pogrubienie tekstu
+$font-extrabold: 900;
+$font-bold: 700;
+$font-medium: 600;
+$font-normal: 400;
+$font-thick: 100;
+
+$letter-spacing-small: 0.2rem;
+$letter-spacing-medium: 0.5rem;
+$letter-spacing-large: 1rem;

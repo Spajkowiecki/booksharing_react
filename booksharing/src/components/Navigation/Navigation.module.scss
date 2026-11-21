@@ -1,0 +1,29 @@
+@import "../../styles/abstracts/_colors.scss";
+@import "../../styles/abstracts/_typography.scss";
+
+.navigation {
+  display: flex;
+  gap: 2.25rem;
+
+  font-size: calc($font-size-medium + 1px);
+
+  .link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    font-weight: 600;
+
+    transition: color 0.3s ease;
+
+    &:hover {
+      color: $primary-link-hover-color;
+    }
+  }
+
+  .link {
+    &.active {
+      color: $primary-link-color-active;
+    }
+  }
+}

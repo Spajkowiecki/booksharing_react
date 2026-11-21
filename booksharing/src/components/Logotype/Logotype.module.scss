@@ -1,0 +1,13 @@
+@import "../../styles/abstracts/typography.scss";
+
+.logotype {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+
+  span {
+    font-size: 32px;
+    font-family: $font-family-secondary;
+    font-weight: bold;
+  }
+}

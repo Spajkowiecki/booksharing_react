@@ -1,0 +1,21 @@
+@use "../../styles/abstracts/_colors" as *;
+@use "../../styles/abstracts/_spacing" as *;
+@use "../../styles/abstracts/_variables" as *;
+@use "../../styles/abstracts/_typography" as *;
+
+/* First button should be in colors representative of the brand */
+
+.buttonLink {
+  padding: $spacing-small;
+  border-radius: $border-radius-small;
+  font-weight: $font-extrabold;
+  letter-spacing: $letter-spacing-small;
+
+  background-color: $primary-link-color;
+  transition: 0.2ms ease;
+
+  &:hover {
+    background-color: $light-background;
+    color: $primary-link-color;
+  }
+}
