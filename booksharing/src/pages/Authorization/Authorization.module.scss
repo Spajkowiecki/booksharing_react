@@ -1,0 +1,21 @@
+.background {
+  display: flex;
+  width: 100%;
+  height: calc(100vh - 82px);
+
+  background-image: url("/assets/images/background_auth.png");
+
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+}
+
+.content {
+  margin: auto;
+
+  div {
+    display: flex;
+    flex-flow: column;
+    margin-bottom: 10px;
+  }
+}

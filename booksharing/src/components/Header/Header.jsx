@@ -16,9 +16,6 @@ function Header() {
       </NavLink>
       {isLoggedIn ? <HeaderUser /> : <HeaderPublic />}
       <div className={styles.account}>
-        <Link className={styles.registerLink} to="/register">
-          SIGN UP
-        </Link>
         <Link className={styles.loginLink} to="/login">
           LOGIN
         </Link>

@@ -24,7 +24,6 @@ function Home() {
             <Link to="/catalogue" className={styles.catalogue}>
               Browse Catalogue
             </Link>
-            <ButtonLink to="/">TEST</ButtonLink>
           </div>
           <p className={styles.note}>Read more. Share more. Waste less.</p>
         </div>
