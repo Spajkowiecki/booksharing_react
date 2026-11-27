@@ -11,6 +11,7 @@ import Contact from "./pages/Contact/Contact";
 import About from "./pages/About/About";
 
 import Authorization from "./pages/Authorization/Authorization";
+import UserDashboard from "./pages/UserDashboard/UserDashboard";
 
 export default function App() {
   return (
@@ -28,6 +29,7 @@ export default function App() {
           <Route path="/contact" element={<Contact />} />
           <Route path="/about" element={<About />} />
           <Route path="/login" element={<Authorization />} />
+          <Route path="/dashboard" element={<UserDashboard />} />
         </Routes>
       </BrowserRouter>
     </>

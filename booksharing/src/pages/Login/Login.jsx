@@ -1,11 +1,12 @@
 import React, { useState } from "react";
 import styles from "./Login.module.scss";
+import { useNavigate } from "react-router";
 
 const Login = () => {
   const [data, setData] = useState(null);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-
+  let navigate = useNavigate();
   const handleLogin = async (event) => {
     event.preventDefault();
     const response = await fetch("http://localhost:3000/api/users/login", {
@@ -13,15 +14,18 @@ const Login = () => {
       headers: {
         "Content-Type": "application/json",
       },
-      body: JSON.stringify(loginData),
+      body: JSON.stringify({ email, password }),
     });
 
     const result = await response.json();
     setData(result);
-  };
-  const loginData = {
-    email,
-    password,
+
+    console.log(result);
+    console.log(response);
+
+    if (result.response === true && response.status === 200) {
+      navigate("/dashboard");
+    }
   };
 
   return (
