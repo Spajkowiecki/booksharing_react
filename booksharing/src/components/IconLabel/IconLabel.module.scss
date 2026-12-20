@@ -1,0 +1,11 @@
+@use "../../styles/abstracts/mixins" as mixin;
+@use "../../styles//abstracts//typography" as text;
+
+.wrapper {
+  margin-bottom: 50px;
+  @include mixin.flex-center;
+  flex-direction: column;
+  gap: 10px;
+  font-size: calc(text.$font-size-large + 10px);
+  font-weight: text.$font-bold;
+}

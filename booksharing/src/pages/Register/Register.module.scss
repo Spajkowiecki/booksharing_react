@@ -1,49 +1,59 @@
-@use "../../styles/abstracts/_colors" as *;
-@use "../../styles/abstracts/_spacing" as *;
+@use "../../styles/abstracts/_colors" as color;
+@use "../../styles/abstracts/_spacing" as spacing;
 @use "../../styles/abstracts/_variables" as *;
-@use "../../styles/abstracts/_typography" as *;
+@use "../../styles/abstracts/_typography" as text;
 
 .container {
-  background-color: white;
-  border-radius: 5px;
-  padding: 20px;
+  background-color: color.$primary-background-color-light;
+  border-radius: $border-radius-medium;
+  padding: spacing.$padding-medium;
 }
 
 .form {
   display: flex;
+
+  margin-top: 50px;
+
   flex-flow: column;
-
-  gap: 10px;
-
-  padding: 10px;
+  gap: spacing.$gap-small;
 
   label {
     display: flex;
     flex-flow: column;
+    gap: 5px;
   }
 
   input {
-    font-size: 14px;
-    padding: 5px;
-    padding-left: 15px;
+    padding: calc(spacing.$padding-small - 10px);
+    border-radius: $border-radius-small;
+    font-weight: text.$font-extrabold;
+    letter-spacing: text.$letter-spacing-small;
+
+    color: color.$primary-font-color-light;
+
+    background-color: color.$primary-background-color-light;
+    transition: 0.2ms ease;
+
+    &:focus {
+      outline: none;
+      border: 1px solid color.$primary-button-background-dark;
+    }
   }
 
   button {
-    padding: calc($spacing-small - 10px);
+    padding: calc(spacing.$padding-small - 10px);
     border-radius: $border-radius-small;
-    font-weight: $font-extrabold;
-    letter-spacing: $letter-spacing-small;
+    font-weight: text.$font-extrabold;
+    letter-spacing: text.$letter-spacing-small;
 
     color: white;
 
-    background-color: $primary-link-color;
+    background-color: color.$primary-button-background-light;
     transition: 0.2ms ease;
 
     &:hover {
-      background-color: $light-background;
-      color: $primary-link-color;
+      background-color: color.$primary-button-background-dark;
+      color: color.$primary-font-color-light;
     }
   }
 }
-
-/* First button should be in colors representative of the brand */

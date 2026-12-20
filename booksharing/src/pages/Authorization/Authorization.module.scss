@@ -1,9 +1,42 @@
+// .background {
+//   display: flex;
+//   width: 100%;
+//   height: calc(100vh - 82px);
+
+//   background-image: url("/assets/images/background_auth.png");
+
+//   background-repeat: no-repeat;
+//   background-size: cover;
+//   background-position: center;
+// }
+
+// .content {
+//   margin: auto;
+
+//   div {
+//     display: flex;
+//     flex-flow: column;
+//     margin-bottom: 10px;
+//   }
+// }
+@use "../../styles/abstracts/variables" as *;
+@use "../../styles/abstracts/typography" as *;
+@use "../../styles/abstracts/colors" as *;
+@use "../../styles/abstracts/mixins" as *;
+@use "../../styles/abstracts/spacing" as *;
+
 .background {
   display: flex;
   width: 100%;
-  height: calc(100vh - 82px);
+  height: calc(100vh - 75px);
 
-  background-image: url("/assets/images/background_auth.png");
+  background-image:
+    linear-gradient(
+      45deg,
+      rgba(65, 104, 187, 0.493),
+      rgba(72, 130, 245, 0.397)
+    ),
+    url("/assets/images/background-hero.jpg");
 
   background-repeat: no-repeat;
   background-size: cover;
@@ -17,5 +50,23 @@
     display: flex;
     flex-flow: column;
     margin-bottom: 10px;
+  }
+}
+
+.switchButton {
+  margin-top: 20px;
+  padding: calc($padding-small - 10px);
+  border-radius: $border-radius-small;
+  font-weight: $font-extrabold;
+  letter-spacing: $letter-spacing-small;
+
+  color: white;
+
+  background-color: $primary-button-background-light;
+  transition: 0.2ms ease;
+
+  &:hover {
+    background-color: $primary-button-background-dark;
+    color: $primary-font-color-light;
   }
 }

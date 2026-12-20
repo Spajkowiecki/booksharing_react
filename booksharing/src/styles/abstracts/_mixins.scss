@@ -1,0 +1,27 @@
+@use "./spacing.scss" as spacing;
+
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@mixin flex-items-centered {
+  display: flex;
+  align-items: center;
+}
+
+@mixin flex-spaced {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+@mixin standard-spacing {
+  padding: spacing.$padding-small;
+}
+
+@mixin flex-row {
+  display: flex;
+  flex-flow: row nowrap;
+}

@@ -1,116 +1,158 @@
+// .leftContent {
+//   flex: 1;
+//   display: flex;
+
+//   flex-flow: column nowrap;
+//   justify-content: center;
+//   align-items: center;
+//   color: $primary-font-color-dark;
+
+//   .heading {
+//     font-size: 4rem;
+//     font-weight: bold;
+//     margin-bottom: 1rem;
+//     width: 650px;
+
+//     .highlight {
+//       color: $primary-font-color-light;
+//       text-shadow: 3px 4px 7px rgba(255, 255, 255, 0.806);
+//     }
+//   }
+
+//   .paragraph {
+//     font-size: 1.8rem;
+//     line-height: 1.5;
+//     width: 650px;
+//   }
+// }
+
+// .rightContent {
+//   flex: 1;
+//   display: flex;
+//   justify-content: center;
+//   align-items: center;
+
+//   .image {
+//     position: relative;
+//     top: 20px;
+//     width: 100%;
+//     height: auto;
+//     max-width: 860px;
+//     max-height: calc(100vh - 120px);
+//     object-fit: contain;
+//   }
+// }
+
+// .register,
+// .catalogue {
+//   padding: 10px 20px;
+
+//   border-radius: 5px;
+//   font-size: $font-size-large;
+//   font-weight: 800;
+
+//   color: white;
+
+//   border-radius: 5px;
+//   transition:
+//     background-color 0.3s ease,
+//     color 0.3s ease,
+//     border 0.3s ease;
+
+//   &:hover {
+//     background-color: $primary-font-color-light;
+//     color: $primary-font-color-dark;
+//   }
+// }
+
+// .register {
+//   border: none;
+//   background-color: $primary-font-color-light;
+//   &:hover {
+//     background-color: white;
+//     color: $primary-font-color-light;
+//   }
+
+//   box-shadow: 1px 1px 26px rgba(255, 255, 255, 0.446);
+// }
+
+// .buttonContainer {
+//   display: flex;
+//   gap: 1rem;
+//   margin-top: 2rem;
+// }
+
+// .note {
+//   margin-top: 1.5rem;
+//   font-size: calc($font-size-medium + 3px);
+//   font-weight: 600;
+// }
+
 @use "../../styles/abstracts/variables" as *;
 @use "../../styles/abstracts/typography" as *;
 @use "../../styles/abstracts/colors" as *;
-
-.content {
-  display: flex;
-  padding: 20px;
-  align-self: center;
-  justify-content: space-between;
-  align-items: center;
-  flex-grow: 1;
-}
+@use "../../styles/abstracts/mixins" as *;
+@use "../../styles/abstracts/spacing" as *;
 
 .background {
   display: flex;
   width: 100%;
-  height: calc(100vh - 82px);
+  height: calc(100vh - 75px);
 
   background-image:
-    linear-gradient(45deg, rgba(10, 50, 138, 0.741), rgba(32, 97, 227, 0.536)),
-    url("/assets/images/loginPageBG.jpg");
+    linear-gradient(
+      45deg,
+      rgba(65, 104, 187, 0.493),
+      rgba(72, 130, 245, 0.397)
+    ),
+    url("/assets/images/background-hero.jpg");
 
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center;
 }
 
-.leftContent {
-  flex: 1;
+.hero {
   display: flex;
 
-  flex-flow: column nowrap;
-  justify-content: center;
+  align-self: center;
+  justify-content: space-between;
+  margin-left: 50px;
+  margin-right: 50px;
   align-items: center;
-  color: $primary-font-color-dark;
+  flex-grow: 1;
+}
 
-  .heading {
-    font-size: 4rem;
-    font-weight: bold;
-    margin-bottom: 1rem;
-    width: 650px;
-
-    .highlight {
-      color: $primary-font-color-light;
-      text-shadow: 3px 4px 7px rgba(255, 255, 255, 0.806);
-    }
-  }
-
-  .paragraph {
-    font-size: 1.8rem;
-    line-height: 1.5;
-    width: 650px;
+.userControl {
+  @include flex-row;
+  margin-top: 30px;
+  gap: $gap-medium;
+  .heroButton {
+    font-size: $font-size-large;
+    border-radius: $border-radius-medium;
   }
 }
 
-.rightContent {
-  flex: 1;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
-  .image {
-    position: relative;
-    top: 20px;
-    width: 100%;
-    height: auto;
-    max-width: 860px;
-    max-height: calc(100vh - 120px);
-    object-fit: contain;
-  }
+.heroCta {
+  width: 750px;
 }
 
-.register,
-.catalogue {
-  padding: 10px 20px;
-
-  border-radius: 5px;
-  font-size: $font-size-large;
-  font-weight: 800;
-
-  color: white;
-
-  border-radius: 5px;
-  transition:
-    background-color 0.3s ease,
-    color 0.3s ease,
-    border 0.3s ease;
-
-  &:hover {
-    background-color: $primary-font-color-light;
-    color: $primary-font-color-dark;
-  }
+.heroTitle {
+  font-size: 80px;
+  margin-bottom: 40px;
 }
 
-.register {
-  border: none;
-  background-color: $primary-font-color-light;
-  &:hover {
-    background-color: white;
-    color: $primary-font-color-light;
-  }
-
-  box-shadow: 1px 1px 26px rgba(255, 255, 255, 0.446);
+.heroSubTitle {
+  font-size: 20px;
 }
 
-.buttonContainer {
-  display: flex;
-  gap: 1rem;
-  margin-top: 2rem;
+.wrapper {
+  margin-left: 50px;
+  margin-right: 50px;
 }
 
-.note {
-  margin-top: 1.5rem;
-  font-size: calc($font-size-medium + 3px);
-  font-weight: 600;
+.iconsList {
+  @include flex-row;
+
+  justify-content: space-around;
 }

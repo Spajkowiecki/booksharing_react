@@ -1,13 +1,22 @@
-@import "../../styles/abstracts/typography.scss";
+// .logotype {
+//   display: flex;
+//   gap: 0.5rem;
+//   align-items: center;
+
+//   span {
+//     font-size: 32px;
+//     font-family: $font-family-secondary;
+//     font-weight: bold;
+//   }
+// }
+
+@use "../../styles/abstracts/typography.scss" as text;
+@use "../../styles/abstracts/_mixins.scss" as mixins;
+@use "../../styles/abstracts/_spacing.scss" as spacing;
 
 .logotype {
-  display: flex;
-  gap: 0.5rem;
-  align-items: center;
-
-  span {
-    font-size: 32px;
-    font-family: $font-family-secondary;
-    font-weight: bold;
-  }
+  @include mixins.flex-items-centered;
+  gap: spacing.$gap-medium;
+  font-size: calc(text.$font-size-large + 0.5rem);
+  font-weight: text.$font-bold;
 }

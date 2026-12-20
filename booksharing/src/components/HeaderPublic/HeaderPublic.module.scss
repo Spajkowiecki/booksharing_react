@@ -1,0 +1,14 @@
+@use "../../styles/abstracts/mixins.scss" as mixins;
+@use "../../styles/abstracts/colors.scss" as color;
+@use "../../styles/abstracts/spacing.scss" as spacing;
+
+.userActions {
+  @include mixins.flex-items-centered;
+  gap: spacing.$gap-large;
+}
+
+.headerPublic {
+  @include mixins.flex-spaced;
+  
+  width: 100%;
+}

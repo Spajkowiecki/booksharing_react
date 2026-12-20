@@ -1,10 +1,16 @@
+@use "./_typography.scss" as text;
+@use "./_colors.scss" as color;
 @import "./_resets.scss";
-@import "./_typography.scss";
-@import "./colors.scss";
+
+* {
+  box-sizing: border-box;
+}
 
 body {
-  font-family: $font-family-primary;
-  font-size: $font-size-medium;
+  font-family: text.$font-family-primary;
+  font-size: text.$font-size-medium;
   font-weight: 400;
-  color: $primary-font-color-light;
+  color: color.$primary-font-color-light;
+
+  background-color: color.$primary-background-color-light;
 }

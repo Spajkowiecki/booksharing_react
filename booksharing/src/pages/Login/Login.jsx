@@ -1,29 +1,20 @@
-import React, { useState } from "react";
+import React, { useContext, useState } from "react";
 import styles from "./Login.module.scss";
 import { useNavigate } from "react-router";
+import { CurrentUserContext } from "../../context/AuthContext";
 
 const Login = () => {
-  const [data, setData] = useState(null);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   let navigate = useNavigate();
+
+  const { login } = useContext(CurrentUserContext);
+
   const handleLogin = async (event) => {
     event.preventDefault();
-    const response = await fetch("http://localhost:3000/api/users/login", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ email, password }),
-    });
 
-    const result = await response.json();
-    setData(result);
-
-    console.log(result);
-    console.log(response);
-
-    if (result.response === true && response.status === 200) {
+    const result = await login(email, password);
+    if (result.response === true) {
       navigate("/dashboard");
     }
   };

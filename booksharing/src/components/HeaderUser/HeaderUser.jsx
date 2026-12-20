@@ -1,9 +1,15 @@
 import React from "react";
 import Navigation from "../Navigation/Navigation";
 import styles from "./HeaderUser.module.scss";
+import Logotype from "../Logotype/Logotype";
 
 const HeaderUser = () => {
-  return <Navigation className={styles.navigationDisplay} isLoggedIn={true} />;
+  return (
+    <>
+      <Logotype />
+      <Navigation />
+    </>
+  );
 };
 
 export default HeaderUser;

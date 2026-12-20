@@ -3,19 +3,56 @@
 @use "../../styles/abstracts/_variables" as *;
 @use "../../styles/abstracts/_typography" as *;
 
-/* First button should be in colors representative of the brand */
+// /* First button should be in colors representative of the brand */
+
+// .buttonLink {
+//   padding: $spacing-small;
+//   border-radius: $border-radius-small;
+//   font-weight: $font-extrabold;
+//   letter-spacing: $letter-spacing-small;
+
+//   background-color: $primary-link-color;
+//   transition: 0.2ms ease;
+
+//   &:hover {
+//     background-color: $light-background;
+//     color: $primary-link-color;
+//   }
+// }
+
+// .variant{
+
+// }
 
 .buttonLink {
-  padding: $spacing-small;
+  padding: 10px 20px 10px 20px;
   border-radius: $border-radius-small;
+  font-size: $font-size-small;
   font-weight: $font-extrabold;
-  letter-spacing: $letter-spacing-small;
-
-  background-color: $primary-link-color;
-  transition: 0.2ms ease;
 
   &:hover {
-    background-color: $light-background;
-    color: $primary-link-color;
+    box-shadow: none;
   }
+}
+.full {
+  background-color: $primary-button-background-light;
+  border: 2px solid $primary-background-color-dark;
+  color: $primary-font-color-dark;
+  box-shadow: 1px 5px 10px $primary-background-color-toned-one;
+  &.negative {
+    background-color: $primary-background-color-light;
+    border: none;
+    color: $primary-background-color-dark;
+    &:hover {
+      border: none;
+    }
+  }
+}
+
+.outlined {
+  background-color: transparent;
+  color: $primary-background-color-dark;
+
+  border: 2px solid $primary-background-color-toned-one;
+  box-shadow: 1px 1px 10px $primary-background-color-toned-one;
 }
