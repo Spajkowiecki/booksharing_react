@@ -4,7 +4,7 @@
 @use "../../styles/abstracts/_typography" as text;
 
 .container {
-  background-color: color.$primary-background-color-light;
+  background-color: color.$primary-color-light;
   border-radius: $border-radius-medium;
   padding: spacing.$padding-medium;
 }
@@ -29,14 +29,15 @@
     font-weight: text.$font-extrabold;
     letter-spacing: text.$letter-spacing-small;
 
-    color: color.$primary-font-color-light;
+    color: color.$text-on-primary;
 
-    background-color: color.$primary-background-color-light;
+    border: 1px solid color.$border-color;
+    background-color: color.$elements-bg;
     transition: 0.2ms ease;
 
     &:focus {
       outline: none;
-      border: 1px solid color.$primary-button-background-dark;
+      border: 1px solid color.$border-color;
     }
   }
 
@@ -46,14 +47,15 @@
     font-weight: text.$font-extrabold;
     letter-spacing: text.$letter-spacing-small;
 
-    color: white;
+    color: color.$text-on-primary;
 
-    background-color: color.$primary-button-background-light;
+    background-color: color.$primary-color;
+    border: 1px solid color.$primary-color;
     transition: 0.2ms ease;
 
     &:hover {
-      background-color: color.$primary-button-background-dark;
-      color: color.$primary-font-color-light;
+      background-color: color.$primary-color-hover;
+      color: color.$text-on-primary;
     }
   }
 }

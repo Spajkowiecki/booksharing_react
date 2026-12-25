@@ -10,6 +10,8 @@
 .headerPublic {
   @include mixins.flex-spaced;
   width: 100%;
+  max-width: 1240px;
+  margin: auto;
+  padding: 16px 32px;
   align-items: center;
 }
-

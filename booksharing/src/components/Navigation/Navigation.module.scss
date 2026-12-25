@@ -33,7 +33,7 @@
 
 .list {
   @include mixins.flex-row;
-  gap: spacing.$gap-small;
+  gap: spacing.$gap-large;
 
   .link {
     @include mixins.flex-items-centered;
@@ -42,7 +42,7 @@
     font-weight: text.$font-medium;
 
     &.active {
-      color: color.$primary-background-color-dark;
+      color: color.$primary-color-hover;
     }
   }
 }

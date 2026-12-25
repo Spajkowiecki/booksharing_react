@@ -53,11 +53,10 @@
 
 .header {
   // nie musze ustawiac tła header'a bo jest białe
-  @include mixins.flex-spaced;
-  @include mixins.standard-spacing;
 
-  background-color: color.$primary-background-color-light;
-  color: color.$primary-font-color-light;
+  background-color: color.$elements-bg;
+  color: color.$text-primary;
+  border-bottom: color.$border-color;
 }
 
 .sidebar {

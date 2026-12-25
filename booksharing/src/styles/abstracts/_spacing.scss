@@ -1,11 +1,13 @@
-/* Variable for spacings */
+/* ODSTĘPY MIĘDZY ELEMENTAMI (gap) */
+$gap-small: 0.5rem; // 8px: ikona obok tekstu
+$gap-medium: 0.75rem; // 12px: przyciski obok siebie
+$gap-large: 1rem; // 16px: ciasna siatka (kafelki na pulpicie)
+$gap-extra-large: 1.5rem; // 24px: siatka kart
+$gap-section: 2.5rem; // 40px: nagłówek sekcji → treść
 
-$padding-small: 1rem;
-$padding-medium: 1.2rem;
-$padding-large: 1.5rem;
-$padding-extra-large: 2rem;
-
-$gap-small: 0.5rem;
-$gap-medium: 0.85rem;
-$gap-large: 1rem;
-$gap-extra-large: 1.2rem;
+/* ODSTĘPY WEWNĘTRZNE (padding) */
+$padding-small: 0.75rem; // 12px: małe elementy, linki w menu
+$padding-medium: 1rem; // 16px: góra/dół nagłówka
+$padding-large: 1.5rem; // 24px: wnętrze kart
+$padding-extra-large: 2rem; // 32px: boczny margines treści
+$padding-section: 5.5rem; // 88px: góra/dół sekcji na stronie głównej

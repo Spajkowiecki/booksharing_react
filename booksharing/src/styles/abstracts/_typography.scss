@@ -1,22 +1,29 @@
-// ==========================================
-// TYPOGRAFIA
-// ==========================================
-// Ten plik zawiera zmienne typograficzne, które definiują rozmiary czcionek i rodziny czcionek używane w aplikacji. Zmienne te są używane w całym projekcie, aby zapewnić spójność typograficzną i ułatwić zarządzanie stylami tekstu.
+/* RODZINY */
+$font-family-primary: "Inter", sans-serif; // tekst
+$font-family-heading:
+  "Plus Jakarta Sans", "Inter", sans-serif; // nagłówki, logo, przyciski, menu
 
-$font-size-small: 0.875rem; // 14px // Ten font jest używany w przyciskach, inputach, placeholderach, podtytułach i opisach
-$font-size-medium: 1rem; // 16px // Ten font jest używany w nagłówkach (h1, h2), linkach w menu, logo "Book", tekście przycisków OAuth, tekście drugorzędnym i w placeholderach
-$font-size-large: 1.125rem; // 18px // Ten font jest używany w nagłówkach (h1, h2), linkach w menu, logo "Book", tekście przycisków OAuth, tekście drugorzędnym i w placeholderach
+/* ROZMIARY */
+$font-size-extra-small: 0.8125rem; // 13px: tagi, podpisy pod tekstem
+$font-size-small: 0.875rem; // 14px: przyciski w formularzach, opisy
+$font-size-medium: 1rem; // 16px: zwykły tekst
+$font-size-large: 1.125rem; // 18px: wstęp pod nagłówkiem sekcji
+$font-size-heading-small: 1.25rem; // 20px: nagłówki kart
+$font-size-logo: 1.4375rem; // 23px: logo
+$font-size-heading-medium: 2.125rem; // 34px: nagłówek pulpitu i ustawień
+$font-size-heading-large: 2.5rem; // 40px: nagłówki sekcji
+$font-size-hero: clamp(2.75rem, 5.6vw, 4.75rem); // 44–76px: nagłówek hero
 
-$font-family-primary: "Inter", sans-serif; // Główny font dla całej aplikacji
-$font-family-secondary: "Poppins", sans-serif; // Font dla nagłówków i akcentów
-
-//Pogrubienie tekstu
-$font-extrabold: 900;
+/* GRUBOŚCI */
+$font-extrabold: 800; // Plus Jakarta Sans ma maks. 800
 $font-bold: 700;
 $font-medium: 600;
 $font-normal: 400;
-$font-thick: 100;
 
-$letter-spacing-small: 0.2rem;
-$letter-spacing-medium: 0.5rem;
-$letter-spacing-large: 1rem;
+/* WYSOKOŚĆ LINII */
+$line-height-tight: 1.1; // duże nagłówki
+$line-height-base: 1.55; // tekst
+
+/* ODSTĘPY MIĘDZY LITERAMI */
+$letter-spacing-tight: -0.02em; // duże nagłówki (bardziej zwarte)
+$letter-spacing-small: 0.08em; // drobne napisy wersalikami (np. autor na okładce)

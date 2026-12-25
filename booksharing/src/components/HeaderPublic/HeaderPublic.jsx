@@ -20,14 +20,14 @@ const HeaderPublic = () => {
           to="/login"
           variant="outlined"
         >
-          Login
+          Zaloguj się
         </ButtonLink>
         <ButtonLink
           to="/login"
           variant="full"
           onClick={() => setProcess(false)}
         >
-          Register
+          Załóż konto
         </ButtonLink>
       </div>
     </div>

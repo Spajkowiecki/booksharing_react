@@ -17,6 +17,6 @@
 .logotype {
   @include mixins.flex-items-centered;
   gap: spacing.$gap-medium;
-  font-size: calc(text.$font-size-large + 0.5rem);
-  font-weight: text.$font-bold;
+  font-size: 23px;
+  font-weight: text.$font-extrabold;
 }

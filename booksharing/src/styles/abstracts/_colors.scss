@@ -1,16 +1,36 @@
-/* BASIC COLORS */
-/* LIGHT MODE COLORS */
+/* ==========================================
+   KOLORY
+   ========================================== */
 
-/* backgrounds */
-$primary-background-color-light: rgb(247, 247, 247);
-$primary-background-color-dark: rgb(70, 70, 255);
-$primary-background-color-toned-one: rgba(75, 75, 255, 0.288);
+/* KOLOR GŁÓWNY */
+$primary-color: #4338f2; // przyciski, aktywny link, akcenty
+$primary-color-reverse: #ffffff;
+$primary-color-hover: #3429d6; // kolor główny po najechaniu
+$primary-color-light: #eef0ff; // jasny odcień głównego: aktywny link w menu, tła kart
 
-/* fonts colors */
-$primary-font-color-light: rgb(31, 31, 31);
-$primary-font-color-dark: rgb(245, 245, 245);
+/* TŁA */
+$main-bg-color: #f7f8fc; // tło strony
+$hero-bg: #a8bff0; // tło sekcji hero
+$elements-bg: #ffffff; // karty, nagłówek, pasek boczny
 
-/* buttons colors */
+/* OBRAMOWANIA */
+$border-color: #ddddddf6;
 
-$primary-button-background-light: $primary-background-color-dark;
-$primary-button-background-dark: $primary-background-color-light;
+/* TEKST */
+$text-primary: #16162a; // główny tekst
+$text-secondary: #5a5e75; // opisy, podpisy
+$text-on-primary: #ffffff; // tekst na tle koloru głównego (przyciski)
+
+/* BŁĘDY */
+$text-error: #a61b1b;
+$error-bg: #fdecec;
+
+/* CIENIE */
+$shadow-color-soft: rgba(22, 22, 42, 0.06); // delikatny cień kart
+$shadow-color-medium: rgba(
+  22,
+  22,
+  42,
+  0.12
+); // karta po najechaniu, rozwijane menu
+$shadow-color-primary: rgba(67, 56, 242, 0.25); // poświata przycisku głównego
