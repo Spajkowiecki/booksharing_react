@@ -1,0 +1,41 @@
+@use "../../styles/abstracts/colors" as color;
+@use "../../styles/abstracts/spacing" as spacing;
+@use "../../styles/abstracts/typography" as text;
+@use "../../styles/abstracts/variables" as vars;
+
+.wrapper {
+  max-width: vars.$container-max-width;
+  margin: 0 auto;
+  padding: spacing.$padding-section spacing.$padding-extra-large;
+}
+
+.banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: spacing.$gap-section;
+  padding: spacing.$gap-section spacing.$padding-extra-large;
+  border-radius: vars.$border-radius-large;
+  background-color: color.$primary-color;
+  color: color.$text-on-primary;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: spacing.$gap-small;
+  max-width: 640px;
+}
+
+.title {
+  font-family: text.$font-family-heading;
+  font-size: text.$font-size-heading-medium;
+  font-weight: text.$font-extrabold;
+  line-height: text.$line-height-tight;
+}
+
+.text {
+  font-size: text.$font-size-large;
+  opacity: 0.85;
+}

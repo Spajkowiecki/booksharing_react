@@ -1,0 +1,62 @@
+@use "../../styles/abstracts/colors" as color;
+@use "../../styles/abstracts/spacing" as spacing;
+@use "../../styles/abstracts/typography" as text;
+@use "../../styles/abstracts/variables" as vars;
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: spacing.$gap-medium;
+  padding: spacing.$padding-large;
+  border-radius: vars.$border-radius-medium;
+}
+
+.iconBox {
+  width: 52px;
+  height: 52px;
+  border-radius: vars.$border-radius-small;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: color.$text-on-primary;
+}
+
+.title {
+  font-family: text.$font-family-heading;
+  font-size: text.$font-size-heading-small;
+  font-weight: text.$font-bold;
+  color: color.$text-primary;
+}
+
+.text {
+  color: color.$text-secondary;
+}
+
+/* warianty kolorów: tło karty + tło kwadracika z ikoną */
+.blue {
+  background-color: color.$accent-blue-light;
+  .iconBox {
+    background-color: color.$accent-blue;
+  }
+}
+
+.green {
+  background-color: color.$accent-green-light;
+  .iconBox {
+    background-color: color.$accent-green;
+  }
+}
+
+.purple {
+  background-color: color.$accent-purple-light;
+  .iconBox {
+    background-color: color.$accent-purple;
+  }
+}
+
+.orange {
+  background-color: color.$accent-orange-light;
+  .iconBox {
+    background-color: color.$accent-orange;
+  }
+}

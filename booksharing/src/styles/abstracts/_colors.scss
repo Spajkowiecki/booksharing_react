@@ -33,3 +33,12 @@ $shadow-color-medium: rgba(
   0.12
 ); // karta po najechaniu, rozwijane menu
 $shadow-color-primary: rgba(67, 56, 242, 0.25); // poświata przycisku głównego
+/* AKCENTY: typy ofert (wypożyczenie, wymiana, sprzedaż, za darmo) */
+$accent-blue: $primary-color;
+$accent-blue-light: $primary-color-light;
+$accent-green: #2f7a58;
+$accent-green-light: #e7f4ee;
+$accent-purple: #7046c9;
+$accent-purple-light: #f3eefc;
+$accent-orange: #c9561f;
+$accent-orange-light: #fff0e6;

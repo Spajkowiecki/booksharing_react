@@ -1,12 +1,21 @@
-import React from "react";
 import styles from "./Section.module.scss";
 
-const Section = ({ title, children }) => {
+const Section = ({ id, title, subtitle, variant, children }) => {
   return (
-    <div className={styles.wrapper}>
-      <h2 className={styles.title}>{title}</h2>
-      {children}
-    </div>
+    <section
+      id={id}
+      className={`${styles.section} ${variant ? styles[variant] : ""}`}
+    >
+      <div className={styles.container}>
+        {title && (
+          <div className={styles.header}>
+            <h2 className={styles.title}>{title}</h2>
+            {subtitle && <p className={styles.subtitle}>{subtitle}</p>}
+          </div>
+        )}
+        {children}
+      </div>
+    </section>
   );
 };
 

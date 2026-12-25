@@ -30,19 +30,27 @@
 @use "../../styles/abstracts/_typography.scss" as text;
 @use "../../styles/abstracts/_mixins.scss" as mixins;
 @use "../../styles/abstracts/_spacing.scss" as spacing;
+@use "../../styles/abstracts/_variables.scss" as var;
 
 .list {
   @include mixins.flex-row;
-  gap: spacing.$gap-large;
+  gap: spacing.$gap-extra-large;
 
   .link {
     @include mixins.flex-items-centered;
     gap: spacing.$gap-small;
 
-    font-weight: text.$font-medium;
+    font-weight: text.$font-bold;
+    color: color.$text-primary;
+
+    transition: var.$transition-fast;
+
+    &:hover {
+      color: color.$primary-color-hover;
+    }
 
     &.active {
-      color: color.$primary-color-hover;
+      color: color.$primary-color;
     }
   }
 }

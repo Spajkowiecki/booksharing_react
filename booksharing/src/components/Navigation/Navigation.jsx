@@ -107,7 +107,7 @@ const Navigation = ({ vertical }) => {
             end
           >
             <Icon options={{ fill: "currentColor" }} iconName="home" />
-            Home
+            Strona główna
           </NavLink>
         </li>
         <li>
@@ -124,7 +124,7 @@ const Navigation = ({ vertical }) => {
               }}
               iconName="search"
             />
-            Catalogue
+            Katalog
           </NavLink>
         </li>
       </ul>

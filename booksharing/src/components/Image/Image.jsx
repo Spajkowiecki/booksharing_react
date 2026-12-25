@@ -3,16 +3,16 @@ const defaultOptions = {
   height: 50,
 };
 
-const Image = ({ imageName, options = {}, className }) => {
+const Image = ({ imageName, options = {}, alt, className }) => {
   const imagesFolderPath = "./assets/images/";
   const { width, height } = { ...defaultOptions, ...options };
   return (
     <img
       className={className}
-      width={`${width}px`}
-      height={`${height}px`}
+      width={`${width}`}
+      height={`${height}`}
       src={`${imagesFolderPath}${imageName}.png`}
-      alt={`Image ${imageName}`}
+      alt={alt}
     />
   );
 };

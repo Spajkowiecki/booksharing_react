@@ -1,17 +1,98 @@
-@use "../../styles/abstracts/mixins.scss" as mixins;
-@use "../../styles/abstracts/colors.scss" as color;
-@use "../../styles/abstracts/spacing.scss" as spacing;
+@use "../../styles/abstracts/variables" as *;
+@use "../../styles/abstracts/typography" as *;
+@use "../../styles/abstracts/colors" as *;
+@use "../../styles/abstracts/mixins" as *;
+@use "../../styles/abstracts/spacing" as *;
 
-.header {
-  // nie musze ustawiac tła header'a bo jest białe
+/* ===== HERO ===== */
 
-  background-color: color.$elements-bg;
-  color: color.$text-primary;
-  border-bottom: 1px solid color.$border-color;
+/* pas na całą szerokość z tłem */
+.background {
+  width: 100%;
+  background-color: $hero-bg;
 }
 
-.sidebar {
-  width: max-content;
-  flex-shrink: 0;
-  padding: 24px 20px;
+/* wyśrodkowany kontener z dwiema kolumnami */
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $gap-section;
+  max-width: $container-max-width;
+  margin: 0 auto;
+  padding: $padding-section $padding-extra-large;
+}
+
+/* lewa kolumna: tekst + przyciski */
+.heroMain {
+  flex: 1 1 460px;
+  min-width: 0;
+}
+
+/* prawa kolumna: ilustracja */
+.heroSub {
+  flex: 1 1 460px;
+  min-width: 0;
+}
+
+.heroCta {
+  display: flex;
+  flex-direction: column;
+  gap: $gap-extra-large;
+}
+
+.pill {
+  align-self: flex-start;
+  padding: $gap-small $padding-small;
+  border-radius: $border-radius-full;
+  background-color: $elements-bg;
+  color: $primary-color;
+  font-size: $font-size-small;
+  font-weight: $font-medium;
+}
+
+.heroTitle {
+  font-family: $font-family-heading;
+  font-size: $font-size-hero;
+  font-weight: $font-extrabold;
+  line-height: 1;
+  letter-spacing: $letter-spacing-tight;
+  color: $text-primary;
+}
+
+.heroSubTitle {
+  max-width: 540px;
+  font-size: $font-size-large;
+  color: $text-primary;
+}
+
+.userControl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $gap-medium;
+  margin-top: $padding-extra-large;
+
+  .heroButton {
+    padding: $padding-medium $padding-large;
+    font-size: $font-size-large;
+  }
+}
+
+.image {
+  width: 100%;
+  height: auto;
+}
+
+/* ===== SEKCJE POD HERO ===== */
+
+.cardsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: $gap-extra-large;
+}
+
+.stepsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: $gap-extra-large;
 }

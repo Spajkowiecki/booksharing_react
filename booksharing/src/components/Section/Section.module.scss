@@ -1,9 +1,48 @@
-.wrapper {
-  margin-top: 50px;
-  border-bottom: 1px solid rgb(196, 196, 196);
+@use "../../styles/abstracts/colors" as color;
+@use "../../styles/abstracts/spacing" as spacing;
+@use "../../styles/abstracts/typography" as text;
+@use "../../styles/abstracts/variables" as vars;
+
+.section {
+  width: 100%;
+}
+
+/* warianty tła */
+.white {
+  background-color: color.$elements-bg;
+}
+
+.tinted {
+  background-color: color.$primary-color-light;
+}
+
+/* wyśrodkowany kontener z treścią */
+.container {
+  max-width: vars.$container-max-width;
+  margin: 0 auto;
+  padding: spacing.$padding-section spacing.$padding-extra-large;
+  display: flex;
+  flex-direction: column;
+  gap: spacing.$gap-section;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: spacing.$gap-small;
+  max-width: 660px;
 }
 
 .title {
-  font-size: 40px;
-  margin-bottom: 20px;
+  font-family: text.$font-family-heading;
+  font-size: text.$font-size-heading-large;
+  font-weight: text.$font-extrabold;
+  line-height: text.$line-height-tight;
+  letter-spacing: text.$letter-spacing-tight;
+  color: color.$text-primary;
+}
+
+.subtitle {
+  font-size: text.$font-size-large;
+  color: color.$text-secondary;
 }

@@ -1,0 +1,39 @@
+@use "../../styles/abstracts/colors" as color;
+@use "../../styles/abstracts/spacing" as spacing;
+@use "../../styles/abstracts/typography" as text;
+@use "../../styles/abstracts/variables" as vars;
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: spacing.$gap-medium;
+  padding: spacing.$padding-large;
+  border-radius: vars.$border-radius-medium;
+  background-color: color.$elements-bg;
+  border: 1px solid color.$border-color;
+}
+
+.number {
+  width: 44px;
+  height: 44px;
+  border-radius: vars.$border-radius-small;
+  background-color: color.$primary-color-light;
+  color: color.$primary-color;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: text.$font-family-heading;
+  font-size: text.$font-size-heading-small;
+  font-weight: text.$font-extrabold;
+}
+
+.title {
+  font-family: text.$font-family-heading;
+  font-size: text.$font-size-heading-small;
+  font-weight: text.$font-bold;
+  color: color.$text-primary;
+}
+
+.text {
+  color: color.$text-secondary;
+}
