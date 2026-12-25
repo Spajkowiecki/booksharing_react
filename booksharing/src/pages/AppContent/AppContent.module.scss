@@ -1,6 +1,13 @@
 .wrapper {
+}
+.userLayout {
+  display: flex;
   flex-direction: row;
   gap: 10px;
   width: 100vw;
   height: 100vh;
+}
+
+.content {
+  
 }

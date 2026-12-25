@@ -9,6 +9,7 @@
 
 .headerPublic {
   @include mixins.flex-spaced;
-  
   width: 100%;
+  align-items: center;
 }
+

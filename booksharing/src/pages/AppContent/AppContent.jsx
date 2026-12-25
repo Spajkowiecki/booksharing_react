@@ -14,25 +14,73 @@ import About from "../About/About";
 import Authorization from "../Authorization/Authorization";
 import UserDashboard from "../UserDashboard/UserDashboard";
 import { CurrentUserContext } from "../../context/AuthContext";
+import ProtectedRoute from "../../components/ProtectedRoute/ProtectedRoute";
 
 const AppContent = () => {
-  const { user } = useContext(CurrentUserContext);
+  const { user, loading } = useContext(CurrentUserContext);
+  if (loading) {
+    return <div>Ładowanie...</div>;
+  }
   return (
-    <div className={user ? "" : styles.wrapper}>
+    <div className={user ? styles.userLayout : styles.wrapper}>
       <Header />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/catalogue" element={<Catalogue />} />
-        <Route path="/myBooks" element={<MyBooks />} />
-        <Route path="/mySharings" element={<MySharings />} />
-        <Route path="/favorites" element={<Favorites />} />
-        <Route path="/profile" element={<Profile />} />
-        <Route path="/settings" element={<Settings />} />
-        <Route path="/contact" element={<Contact />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/login" element={<Authorization />} />
-        <Route path="/dashboard" element={<UserDashboard />} />
-      </Routes>
+      <main className={styles.content}>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/catalogue" element={<Catalogue />} />
+          <Route
+            path="/myBooks"
+            element={
+              <ProtectedRoute>
+                <MyBooks />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/mySharings"
+            element={
+              <ProtectedRoute>
+                <MySharings />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/favorites"
+            element={
+              <ProtectedRoute>
+                <Favorites />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/profile"
+            element={
+              <ProtectedRoute>
+                <Profile />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/settings"
+            element={
+              <ProtectedRoute>
+                <Settings />
+              </ProtectedRoute>
+            }
+          />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/login" element={<Authorization />} />
+          <Route
+            path="/dashboard"
+            element={
+              <ProtectedRoute>
+                <UserDashboard />
+              </ProtectedRoute>
+            }
+          />
+        </Routes>
+      </main>
     </div>
   );
 };

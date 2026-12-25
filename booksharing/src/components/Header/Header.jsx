@@ -16,7 +16,7 @@ function Header() {
 
   /* Render Header component */
   return (
-    <div className={styles.header}>
+    <div className={user ? styles.sidebar : styles.header}>
       {/* <NavLink to="/">
         <Logotype />
       </NavLink>

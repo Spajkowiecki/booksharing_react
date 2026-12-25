@@ -33,7 +33,7 @@
 
 .list {
   @include mixins.flex-row;
-  gap: spacing.$gap-extra-large;
+  gap: spacing.$gap-small;
 
   .link {
     @include mixins.flex-items-centered;
@@ -45,4 +45,9 @@
       color: color.$primary-background-color-dark;
     }
   }
+}
+
+.vertical {
+  flex-direction: column;
+  align-items: flex-start;
 }

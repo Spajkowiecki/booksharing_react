@@ -60,4 +60,8 @@
   color: color.$primary-font-color-light;
 }
 
-
+.sidebar {
+  width: max-content;
+  flex-shrink: 0;
+  padding: 24px 20px;
+}

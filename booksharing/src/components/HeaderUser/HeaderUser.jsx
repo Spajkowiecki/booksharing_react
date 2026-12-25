@@ -5,10 +5,11 @@ import Logotype from "../Logotype/Logotype";
 
 const HeaderUser = () => {
   return (
-    <>
+    <div className={styles.userHeader}>
       <Logotype />
-      <Navigation />
-    </>
+      <Navigation vertical />
+      Zalogowany!
+    </div>
   );
 };
 

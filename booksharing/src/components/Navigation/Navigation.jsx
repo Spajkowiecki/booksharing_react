@@ -94,10 +94,10 @@ import styles from "./Navigation.module.scss";
 // export default Navigation;
 import React from "react";
 
-const Navigation = () => {
+const Navigation = ({ vertical }) => {
   return (
     <nav className={styles.nav}>
-      <ul className={styles.list}>
+      <ul className={`${styles.list} ${vertical ? styles.vertical : ""}`}>
         <li>
           <NavLink
             className={({ isActive }) =>
