@@ -1,6 +1,7 @@
 @use "../../styles/abstracts/mixins.scss" as mixins;
 @use "../../styles/abstracts/colors.scss" as color;
 @use "../../styles/abstracts/spacing.scss" as spacing;
+@use "../../styles/abstracts/variables.scss" as var;
 
 .userActions {
   @include mixins.flex-items-centered;
@@ -10,8 +11,8 @@
 .headerPublic {
   @include mixins.flex-spaced;
   width: 100%;
-  max-width: 1240px;
-  margin: auto;
-  padding: 16px 32px;
-  align-items: center;
+  max-width: var.$container-max-width;
+  margin: 0 auto;
+  padding: spacing.$padding-medium spacing.$padding-large;
+  gap: spacing.$gap-extra-large;
 }

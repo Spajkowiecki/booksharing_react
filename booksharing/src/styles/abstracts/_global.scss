@@ -1,6 +1,6 @@
 @use "./_typography.scss" as text;
 @use "./_colors.scss" as color;
-@import "./_resets.scss";
+@use "./_resets.scss";
 
 * {
   box-sizing: border-box;
@@ -9,7 +9,7 @@
 body {
   font-family: text.$font-family-primary;
   font-size: text.$font-size-medium;
-  font-weight: 400;
+  font-weight: text.$font-normal;
   color: color.$text-primary;
 
   background-color: color.$main-bg-color;
