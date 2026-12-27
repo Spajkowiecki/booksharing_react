@@ -29,11 +29,57 @@
   color: color.$text-secondary;
 }
 
+/* PRZELACZNIK: Caly ksiegozbior / Dostepne w BookFlow */
+.tabs {
+  display: inline-flex;
+  align-self: flex-start;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background-color: color.$primary-color-light;
+}
+
+.tab {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 9px;
+  background: none;
+  color: color.$text-secondary;
+  font-family: text.$font-family-heading;
+  font-weight: text.$font-bold;
+  cursor: pointer;
+  transition: background-color var.$transition-fast;
+
+  &:hover {
+    color: color.$primary-color;
+  }
+}
+
+.activeTab {
+  background-color: color.$elements-bg;
+  color: color.$primary-color;
+  box-shadow: 0 2px 8px color.$shadow-color-soft;
+}
+
 /* wyszukiwarka */
 .searchForm {
   display: flex;
   gap: 10px;
-  max-width: 560px;
+  max-width: 720px;
+}
+
+/* wybor: Wszystko / Tytul / Autor / ISBN */
+.fieldSelect {
+  padding: 12px 14px;
+  border: 1.5px solid color.$border-color;
+  border-radius: 10px;
+  background-color: color.$elements-bg;
+  font-size: text.$font-size-medium;
+
+  &:focus {
+    outline: none;
+    border-color: color.$primary-color;
+  }
 }
 
 .searchInput {
@@ -91,4 +137,26 @@
   border-radius: 10px;
   background-color: color.$error-bg;
   color: color.$text-error;
+}
+
+/* "Zaladuj wiecej" na dole listy z google */
+.loadMoreButton {
+  align-self: center;
+  padding: 12px 28px;
+  border: 1.5px solid color.$primary-color;
+  border-radius: 10px;
+  background-color: color.$elements-bg;
+  color: color.$primary-color;
+  font-family: text.$font-family-heading;
+  font-weight: text.$font-bold;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    background-color: color.$primary-color-light;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
 }

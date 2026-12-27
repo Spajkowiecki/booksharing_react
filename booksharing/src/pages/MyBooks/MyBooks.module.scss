@@ -1,0 +1,116 @@
+@use "../../styles/abstracts/colors" as color;
+@use "../../styles/abstracts/typography" as text;
+@use "../../styles/abstracts/variables" as var;
+
+/* tak samo jak katalog, zeby strony wygladaly spojnie */
+.page {
+  max-width: var.$container-max-width;
+  margin: 0 auto;
+  padding: 40px 32px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* tytul po lewej, przycisk "Dodaj" po prawej */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+}
+
+.title {
+  font-family: text.$font-family-heading;
+  font-size: text.$font-size-heading-medium;
+  font-weight: text.$font-extrabold;
+  letter-spacing: text.$letter-spacing-tight;
+  color: color.$text-primary;
+}
+
+.subtitle {
+  margin-top: 6px;
+  color: color.$text-secondary;
+}
+
+.addButton {
+  padding: 12px 22px;
+  border: none;
+  border-radius: var.$border-radius-small;
+  background-color: color.$primary-color;
+  color: color.$text-on-primary;
+  font-family: text.$font-family-heading;
+  font-weight: text.$font-bold;
+  cursor: pointer;
+  box-shadow: 0 6px 16px color.$shadow-color-primary;
+  transition: background-color var.$transition-fast;
+
+  &:hover {
+    background-color: color.$primary-color-hover;
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+/* przyciski na karcie - po rowno, pol na pol */
+.editButton,
+.deleteButton {
+  flex: 1;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: text.$font-size-small;
+  font-weight: text.$font-medium;
+  cursor: pointer;
+  transition: background-color var.$transition-fast;
+}
+
+.editButton {
+  border: 1.5px solid color.$primary-color;
+  background-color: color.$elements-bg;
+  color: color.$primary-color;
+
+  &:hover {
+    background-color: color.$primary-color-light;
+  }
+}
+
+.deleteButton {
+  border: 1.5px solid color.$text-error;
+  background-color: color.$elements-bg;
+  color: color.$text-error;
+
+  &:hover {
+    background-color: color.$error-bg;
+  }
+}
+
+/* PUSTA LISTA */
+.empty {
+  padding: 40px;
+  text-align: center;
+  border: 2px dashed color.$border-color;
+  border-radius: var.$border-radius-medium;
+}
+
+.emptyTitle {
+  margin-bottom: 6px;
+  font-family: text.$font-family-heading;
+  font-size: text.$font-size-heading-small;
+  font-weight: text.$font-bold;
+  color: color.$text-primary;
+}
+
+.info {
+  color: color.$text-secondary;
+}
+
+.error {
+  padding: 12px 14px;
+  border-radius: var.$border-radius-small;
+  background-color: color.$error-bg;
+  color: color.$text-error;
+}

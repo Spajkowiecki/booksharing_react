@@ -1,0 +1,205 @@
+@use "../../styles/abstracts/colors" as color;
+@use "../../styles/abstracts/typography" as text;
+@use "../../styles/abstracts/variables" as var;
+
+/* biala karta z formularzem */
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 28px;
+  background-color: color.$elements-bg;
+  border: 1px solid color.$border-color;
+  border-radius: var.$border-radius-medium;
+  box-shadow: 0 4px 16px color.$shadow-color-soft;
+}
+
+.panelHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.panelTitle {
+  font-family: text.$font-family-heading;
+  font-size: text.$font-size-heading-small;
+  font-weight: text.$font-extrabold;
+  color: color.$text-primary;
+}
+
+.closeButton {
+  border: none;
+  background: none;
+  color: color.$text-secondary;
+  font-size: text.$font-size-small;
+  cursor: pointer;
+
+  &:hover {
+    color: color.$primary-color;
+  }
+}
+
+/* ISBN + przycisk w jednej linii */
+.isbnForm {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  max-width: 640px;
+
+  .field {
+    flex: 1;
+  }
+
+  .secondaryButton {
+    margin-top: 26px; // zeby przycisk byl na wysokosci inputa, a nie labela
+  }
+}
+
+.offerForm {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.label {
+  font-size: text.$font-size-small;
+  font-weight: text.$font-medium;
+  color: color.$text-primary;
+}
+
+.hint {
+  font-size: text.$font-size-extra-small;
+  color: color.$text-secondary;
+}
+
+.input,
+.textarea {
+  padding: 11px 14px;
+  border: 1.5px solid color.$border-color;
+  border-radius: var.$border-radius-small;
+  background-color: color.$elements-bg;
+  color: color.$text-primary;
+  font-family: text.$font-family-primary;
+  font-size: text.$font-size-medium;
+
+  &:focus {
+    outline: none;
+    border-color: color.$primary-color;
+  }
+}
+
+.textarea {
+  resize: vertical;
+}
+
+/* PODGLAD KSIAZKI */
+.preview {
+  display: flex;
+  gap: 18px;
+  padding: 16px;
+  border-radius: var.$border-radius-small;
+  background-color: color.$primary-color-light;
+}
+
+.previewCover {
+  width: 80px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px color.$shadow-color-medium;
+}
+
+.previewNoCover {
+  width: 80px;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border-radius: 6px;
+  background-color: color.$elements-bg;
+  color: color.$text-secondary;
+  font-size: text.$font-size-extra-small;
+}
+
+.previewInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.previewTitle {
+  font-family: text.$font-family-heading;
+  font-size: text.$font-size-large;
+  font-weight: text.$font-bold;
+  color: color.$text-primary;
+}
+
+.previewAuthor {
+  color: color.$text-secondary;
+}
+
+.previewMeta {
+  font-size: text.$font-size-extra-small;
+  color: color.$text-secondary;
+}
+
+/* PRZYCISKI */
+.primaryButton,
+.secondaryButton {
+  padding: 12px 22px;
+  border-radius: var.$border-radius-small;
+  font-family: text.$font-family-heading;
+  font-weight: text.$font-bold;
+  cursor: pointer;
+  transition: background-color var.$transition-fast;
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.primaryButton {
+  align-self: flex-start;
+  border: none;
+  background-color: color.$primary-color;
+  color: color.$text-on-primary;
+
+  &:hover:not(:disabled) {
+    background-color: color.$primary-color-hover;
+  }
+}
+
+.secondaryButton {
+  border: 1.5px solid color.$primary-color;
+  background-color: color.$elements-bg;
+  color: color.$primary-color;
+  white-space: nowrap;
+
+  &:hover:not(:disabled) {
+    background-color: color.$primary-color-light;
+  }
+}
+
+/* BLEDY */
+.errors {
+  margin: 0;
+  padding: 12px 14px 12px 32px;
+  border-radius: var.$border-radius-small;
+  background-color: color.$error-bg;
+  color: color.$text-error;
+  font-size: text.$font-size-small;
+}

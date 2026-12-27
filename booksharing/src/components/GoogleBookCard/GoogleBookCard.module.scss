@@ -1,0 +1,106 @@
+@use "../../styles/abstracts/colors" as color;
+@use "../../styles/abstracts/typography" as text;
+
+/* wyglada tak samo jak BookCard, zeby katalog byl spojny */
+.card {
+  position: relative; // zeby plakietka mogla byc w rogu
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid color.$border-color;
+  border-radius: 16px;
+  background-color: color.$elements-bg;
+}
+
+/* ksiazka dostepna u nas = ramka w kolorze glownym */
+.available {
+  border: 2px solid color.$primary-color;
+}
+
+.badge {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 1;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background-color: color.$primary-color;
+  color: color.$text-on-primary;
+  font-size: text.$font-size-extra-small;
+  font-weight: text.$font-bold;
+  box-shadow: 0 4px 10px color.$shadow-color-primary;
+}
+
+.coverImage {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 10px;
+  background-color: color.$main-bg-color;
+}
+
+/* brak okladki - szary prostokat z tytulem (bez koloru oferty, bo oferty tu nie ma) */
+.cover {
+  aspect-ratio: 3 / 4;
+  border-radius: 10px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: #5a5e75;
+  color: #ffffff;
+}
+
+.coverTitle {
+  font-family: text.$font-family-heading;
+  font-size: 20px;
+  font-weight: text.$font-extrabold;
+  line-height: 1.1;
+}
+
+.coverAuthor {
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0 4px;
+}
+
+.title {
+  font-family: text.$font-family-heading;
+  font-size: 16px;
+  font-weight: text.$font-bold;
+  color: color.$text-primary;
+}
+
+.author {
+  font-size: text.$font-size-small;
+  color: color.$text-secondary;
+}
+
+.meta {
+  font-size: text.$font-size-extra-small;
+  color: color.$text-secondary;
+}
+
+.offersButton {
+  margin-top: auto; // przycisk zawsze na dole karty
+  padding: 9px 10px;
+  border: none;
+  border-radius: 8px;
+  background-color: color.$primary-color-light;
+  color: color.$primary-color;
+  font-size: text.$font-size-small;
+  font-weight: text.$font-bold;
+  cursor: pointer;
+
+  &:hover {
+    background-color: color.$primary-color;
+    color: color.$text-on-primary;
+  }
+}
