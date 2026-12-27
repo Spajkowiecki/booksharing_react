@@ -1,132 +1,73 @@
-import { Link, NavLink } from "react-router-dom";
+import { useContext } from "react";
+import { NavLink } from "react-router-dom";
 import Icon from "../Icon/Icon";
 import styles from "./Navigation.module.scss";
+import { CurrentUserContext } from "../../context/AuthContext";
 
-// function Navigation({ isLoggedIn, className }) {
-//   return (
-//     <nav>
-//       <ul className={`${styles.navigation} ${className || ""}`}>
+//ikony z naszego sprite'a: wiekszosc rysujemy wypelnieniem (fill), search obrysem (stroke)
+const fillIcon = { fill: "currentColor", stroke: "none" };
+const strokeIcon = { fill: "none", stroke: "currentColor" };
 
-//         {isLoggedIn ? (
-//           <>
-//             <li>
-//               <NavLink
-//                 className={({ isActive }) =>
-//                   `${styles.link} ${isActive ? styles.active : ""}`
-//                 }
-//                 to="/myBooks"
-//                 end
-//               >
-//                 <Icon iconName="book" />
-//                 My Books
-//               </NavLink>
-//             </li>
-//             <li>
-//               <NavLink
-//                 className={({ isActive }) =>
-//                   `${styles.link} ${isActive ? styles.active : ""}`
-//                 }
-//                 to="/mySharings"
-//                 end
-//               >
-//                 <Icon iconName="loop2" />
-//                 My Sharings
-//               </NavLink>
-//             </li>
-//             <li>
-//               <NavLink
-//                 className={({ isActive }) =>
-//                   `${styles.link} ${isActive ? styles.active : ""}`
-//                 }
-//                 to="/favorites"
-//                 end
-//               >
-//                 <Icon iconName="heart" />
-//                 Favorites
-//               </NavLink>
-//             </li>
-//             <li>
-//               <NavLink
-//                 className={({ isActive }) =>
-//                   `${styles.link} ${isActive ? styles.active : ""}`
-//                 }
-//                 to="/profile"
-//                 end
-//               >
-//                 <Icon iconName="user" />
-//                 Profile
-//               </NavLink>
-//             </li>
-//             <li>
-//               <NavLink
-//                 className={({ isActive }) =>
-//                   `${styles.link} ${isActive ? styles.active : ""}`
-//                 }
-//                 to="/settings"
-//                 end
-//               >
-//                 <Icon iconName="cog" />
-//                 Settings
-//               </NavLink>
-//             </li>
-//           </>
-//         ) : (
-//           <>
-//             <li>
-//               <NavLink
-//                 className={({ isActive }) =>
-//                   `${styles.link} ${isActive ? styles.active : ""}`
-//                 }
-//                 to="/about"
-//                 end
-//               >
-//                 <Icon iconName="info" />
-//                 About
-//               </NavLink>
-//             </li>
-//           </>
-//         )}
-//       </ul>
-//     </nav>
-//   );
-// }
+//menu dla niezalogowanego
+const publicLinks = [
+  { to: "/", label: "Strona główna", icon: "home", iconOptions: fillIcon },
+  {
+    to: "/catalogue",
+    label: "Katalog",
+    icon: "search",
+    iconOptions: strokeIcon,
+  },
+];
 
-// export default Navigation;
-import React from "react";
+//menu dla zalogowanego (pasek boczny)
+const userLinks = [
+  { to: "/dashboard", label: "Pulpit", icon: "home", iconOptions: fillIcon },
+  {
+    to: "/catalogue",
+    label: "Katalog",
+    icon: "search",
+    iconOptions: strokeIcon,
+  },
+  {
+    to: "/myBooks",
+    label: "Moje książki",
+    icon: "book",
+    iconOptions: fillIcon,
+  },
+  {
+    to: "/mySharings",
+    label: "Moje udostępnienia",
+    icon: "loop2",
+    iconOptions: fillIcon,
+  },
+  { to: "/favorites", label: "Ulubione", icon: "heart", iconOptions: fillIcon },
+  { to: "/profile", label: "Profil", icon: "user", iconOptions: fillIcon },
+  { to: "/settings", label: "Ustawienia", icon: "cog", iconOptions: fillIcon },
+];
 
 const Navigation = ({ vertical }) => {
+  const { user } = useContext(CurrentUserContext);
+
+  //jezeli uzytkownik jest zalogowany to pokazujemy jego menu
+  const links = user ? userLinks : publicLinks;
+
   return (
-    <nav className={styles.nav}>
+    <nav className={styles.nav} aria-label="Menu">
       <ul className={`${styles.list} ${vertical ? styles.vertical : ""}`}>
-        <li>
-          <NavLink
-            className={({ isActive }) =>
-              `${styles.link} ${isActive ? styles.active : ""}`
-            }
-            to="/"
-            end
-          >
-            <Icon options={{ fill: "currentColor" }} iconName="home" />
-            Strona główna
-          </NavLink>
-        </li>
-        <li>
-          <NavLink
-            className={({ isActive }) =>
-              `${styles.link} ${isActive ? styles.active : ""}`
-            }
-            to="/catalogue"
-            end
-          >
-            <Icon
-              options={{
-                stroke: "currentColor",
-              }}
-              iconName="search"
-            />
-            Katalog
-          </NavLink>
-        </li>
+        {links.map((link) => (
+          <li key={link.to}>
+            <NavLink
+              className={({ isActive }) =>
+                `${styles.link} ${isActive ? styles.active : ""}`
+              }
+              to={link.to}
+              end
+            >
+              <Icon options={link.iconOptions} iconName={link.icon} />
+              {link.label}
+            </NavLink>
+          </li>
+        ))}
       </ul>
     </nav>
   );

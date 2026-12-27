@@ -1,3 +1,80 @@
-.userNavigation {
-  display: column;
+@use "../../styles/abstracts/_colors.scss" as color;
+@use "../../styles/abstracts/_typography.scss" as text;
+@use "../../styles/abstracts/_spacing.scss" as spacing;
+@use "../../styles/abstracts/_variables.scss" as var;
+
+/* caly pasek: logo, menu, a na dole konto */
+.userHeader {
+  display: flex;
+  flex-direction: column;
+  gap: spacing.$padding-extra-large;
+  height: 100%;
+}
+
+/* blok konta przyklejony do dolu paska */
+.account {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: spacing.$gap-medium;
+  padding-top: spacing.$padding-large;
+  border-top: 1px solid color.$border-color;
+}
+
+.userCard {
+  display: flex;
+  align-items: center;
+  gap: spacing.$gap-medium;
+  padding: 0 spacing.$gap-small;
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: var.$border-radius-full;
+  background-color: color.$hero-bg;
+  color: color.$text-primary;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: text.$font-family-heading;
+  font-weight: text.$font-bold;
+}
+
+.userInfo {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.username {
+  font-weight: text.$font-medium;
+}
+
+.email {
+  font-size: text.$font-size-extra-small;
+  color: color.$text-secondary;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.logout {
+  display: flex;
+  align-items: center;
+  gap: spacing.$gap-small;
+  padding: spacing.$padding-small;
+  border: 1.5px solid color.$border-color;
+  border-radius: var.$border-radius-small;
+  background-color: color.$elements-bg;
+  color: color.$text-secondary;
+  font-family: text.$font-family-heading;
+  font-weight: text.$font-bold;
+  cursor: pointer;
+  transition: var.$transition-fast;
+
+  &:hover {
+    border-color: color.$text-error;
+    color: color.$text-error;
+  }
 }

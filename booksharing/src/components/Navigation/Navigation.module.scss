@@ -1,37 +1,10 @@
-// @import "../../styles/abstracts/_colors.scss";
-// @import "../../styles/abstracts/_typography.scss";
-
-// .navigation {
-//   display: flex;
-//   gap: 2.25rem;
-
-//   font-size: calc($font-size-medium + 1px);
-
-//   .link {
-//     display: flex;
-//     align-items: center;
-//     gap: 0.5rem;
-
-//     font-weight: 600;
-
-//     transition: color 0.3s ease;
-
-//     &:hover {
-//       color: $primary-link-hover-color;
-//     }
-//   }
-
-//   .link {
-
-//   }
-// }
-
 @use "../../styles/abstracts/_colors.scss" as color;
 @use "../../styles/abstracts/_typography.scss" as text;
 @use "../../styles/abstracts/_mixins.scss" as mixins;
 @use "../../styles/abstracts/_spacing.scss" as spacing;
 @use "../../styles/abstracts/_variables.scss" as var;
 
+/* MENU POZIOME (naglowek publiczny) */
 .list {
   @include mixins.flex-row;
   gap: spacing.$gap-extra-large;
@@ -39,10 +12,9 @@
   .link {
     @include mixins.flex-items-centered;
     gap: spacing.$gap-small;
-
+    font-family: text.$font-family-heading;
     font-weight: text.$font-bold;
     color: color.$text-primary;
-
     transition: var.$transition-fast;
 
     &:hover {
@@ -55,7 +27,26 @@
   }
 }
 
+/* MENU PIONOWE (pasek boczny) */
 .vertical {
   flex-direction: column;
-  align-items: flex-start;
+  align-items: stretch;
+  gap: spacing.$gap-small * 0.5;
+
+  .link {
+    padding: spacing.$padding-small;
+    border-radius: var.$border-radius-small;
+    color: color.$text-secondary;
+    white-space: nowrap;
+
+    &:hover {
+      background-color: color.$main-bg-color;
+      color: color.$text-primary;
+    }
+
+    &.active {
+      background-color: color.$primary-color-light;
+      color: color.$primary-color-hover;
+    }
+  }
 }

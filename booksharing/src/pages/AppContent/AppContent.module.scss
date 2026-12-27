@@ -1,13 +1,19 @@
+@use "../../styles/abstracts/spacing.scss" as spacing;
+
 .wrapper {
 }
+
+/* zalogowany: pasek boczny + tresc obok */
 .userLayout {
   display: flex;
-  flex-direction: row;
-  gap: 10px;
-  width: 100vw;
-  height: 100vh;
+  min-height: 100vh;
+
+  .content {
+    flex: 1;
+    min-width: 0;
+    padding: spacing.$padding-extra-large spacing.$padding-section * 0.45;
+  }
 }
 
 .content {
-  
 }

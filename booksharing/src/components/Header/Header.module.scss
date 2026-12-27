@@ -1,14 +1,22 @@
 @use "../../styles/abstracts/colors.scss" as color;
 @use "../../styles/abstracts/spacing.scss" as spacing;
+@use "../../styles/abstracts/variables.scss" as var;
 
+/* pasek u gory (niezalogowany) */
 .header {
   background-color: color.$elements-bg;
   color: color.$text-primary;
   border-bottom: 1px solid color.$border-color;
 }
 
+/* pasek boczny (zalogowany) */
 .sidebar {
-  width: max-content;
+  width: var.$sidebar-width;
   flex-shrink: 0;
+  height: 100vh;
+  position: sticky;
+  top: 0;
   padding: spacing.$padding-large spacing.$padding-medium;
+  background-color: color.$elements-bg;
+  border-right: 1px solid color.$border-color;
 }

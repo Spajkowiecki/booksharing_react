@@ -6,6 +6,7 @@ const AuthContext = ({ children }) => {
   const [user, setCurrentUser] = useState(null);
   const [loading, setLoading] = useState(true);
 
+  //sprawdzenie sesji przy starcie aplikacji
   useEffect(() => {
     async function checkSession() {
       try {
@@ -15,7 +16,7 @@ const AuthContext = ({ children }) => {
         });
 
         const result = await response.json();
-        console.log(result);
+        console.log("[SESSION CHECK]", result);
 
         if (result.response === true && response.status === 200) {
           setCurrentUser(result.user);
@@ -24,19 +25,17 @@ const AuthContext = ({ children }) => {
         }
       } catch (error) {
         console.log("Problem with session: ", error.message);
+        setCurrentUser(null);
       } finally {
         setLoading(false);
       }
-
-      setLoading(false);
     }
 
     checkSession();
   }, []);
 
+  //logowanie
   const login = async (email, password) => {
-    // Perform login logic here (e.g., API call)
-    // If login is successful, set the current user
     const response = await fetch("http://localhost:3000/api/users/login", {
       method: "POST",
       headers: {
@@ -53,8 +52,22 @@ const AuthContext = ({ children }) => {
     return result;
   };
 
-  const logout = () => {
-    setCurrentUser(null);
+  //wylogowanie - najpierw niszczymy sesje na backendzie, potem czyscimy stan
+  const logout = async () => {
+    try {
+      const response = await fetch("http://localhost:3000/api/users/logout", {
+        method: "POST",
+        credentials: "include",
+      });
+
+      const result = await response.json();
+      console.log("[LOGOUT]", result);
+    } catch (error) {
+      console.log("Problem with logout: ", error.message);
+    } finally {
+      //niezaleznie od odpowiedzi uzytkownik ma byc wylogowany na froncie
+      setCurrentUser(null);
+    }
   };
 
   return (
