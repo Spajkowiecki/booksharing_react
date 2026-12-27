@@ -1,0 +1,83 @@
+@use "../../styles/abstracts/colors" as color;
+@use "../../styles/abstracts/spacing" as spacing;
+@use "../../styles/abstracts/typography" as text;
+@use "../../styles/abstracts/variables" as var;
+
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: spacing.$padding-extra-large;
+}
+
+/* powitanie po lewej, przycisk po prawej */
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: spacing.$gap-large;
+}
+
+.welcome {
+  display: flex;
+  flex-direction: column;
+  gap: spacing.$gap-small;
+}
+
+.title {
+  font-family: text.$font-family-heading;
+  font-size: text.$font-size-heading-medium;
+  font-weight: text.$font-extrabold;
+  letter-spacing: text.$letter-spacing-tight;
+  color: color.$text-primary;
+}
+
+.subtitle {
+  color: color.$text-secondary;
+}
+
+/* siatka kafelkow */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: spacing.$gap-large;
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: spacing.$gap-medium;
+  padding: spacing.$padding-large;
+  border: 1px solid color.$border-color;
+  border-radius: var.$border-radius-medium;
+  background-color: color.$elements-bg;
+  transition: var.$transition-base;
+
+  &:hover {
+    border-color: color.$primary-color;
+    box-shadow: 0 4px 12px color.$shadow-color-soft;
+  }
+}
+
+.tileIcon {
+  width: 44px;
+  height: 44px;
+  border-radius: var.$border-radius-small;
+  background-color: color.$primary-color-light;
+  color: color.$primary-color;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tileTitle {
+  font-family: text.$font-family-heading;
+  font-size: text.$font-size-heading-small;
+  font-weight: text.$font-bold;
+  color: color.$text-primary;
+}
+
+.tileText {
+  font-size: text.$font-size-small;
+  color: color.$text-secondary;
+}

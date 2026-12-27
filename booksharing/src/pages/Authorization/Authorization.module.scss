@@ -1,73 +1,46 @@
-// .background {
-//   display: flex;
-//   width: 100%;
-//   height: calc(100vh - 82px);
+@use "../../styles/abstracts/colors" as color;
+@use "../../styles/abstracts/typography" as text;
 
-//   background-image: url("/assets/images/background_auth.png");
-
-//   background-repeat: no-repeat;
-//   background-size: cover;
-//   background-position: center;
-// }
-
-// .content {
-//   margin: auto;
-
-//   div {
-//     display: flex;
-//     flex-flow: column;
-//     margin-bottom: 10px;
-//   }
-// }
-@use "../../styles/abstracts/variables" as *;
-@use "../../styles/abstracts/typography" as *;
-@use "../../styles/abstracts/colors" as *;
-@use "../../styles/abstracts/mixins" as *;
-@use "../../styles/abstracts/spacing" as *;
-
+/* tlo strony logowania */
 .background {
   display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: calc(100vh - 70px);
+  padding: 60px 20px;
+  background-color: color.$hero-bg;
+}
+
+/* biala karta z formularzem */
+.card {
   width: 100%;
-  height: calc(100vh - 75px);
-
-  background-image:
-    linear-gradient(
-      45deg,
-      rgba(65, 104, 187, 0.493),
-      rgba(72, 130, 245, 0.397)
-    ),
-    url("/assets/images/background-hero.jpg");
-
-  background-repeat: no-repeat;
-  background-size: cover;
-  background-position: center;
+  max-width: 440px;
+  padding: 40px 36px;
+  border-radius: 18px;
+  background-color: color.$elements-bg;
+  box-shadow: 0 10px 30px color.$shadow-color-medium;
 }
 
-.content {
-  margin: auto;
-
-  div {
-    display: flex;
-    flex-flow: column;
-    margin-bottom: 10px;
-  }
+/* "Nie masz konta? Zaloz konto" */
+.switchText {
+  margin-top: 24px;
+  text-align: center;
+  font-size: text.$font-size-small;
+  color: color.$text-secondary;
 }
 
+/* przycisk wyglada jak link */
 .switchButton {
-  margin-top: 20px;
-  padding: calc($padding-small - 10px);
-  border-radius: $border-radius-small;
-  font-weight: $font-extrabold;
-  letter-spacing: $letter-spacing-small;
-
-  color: $primary-color-light;
-
-  background-color: $primary-color;
-  border: 1px solid $primary-color;
-  transition: 0.2ms ease;
+  border: none;
+  background: none;
+  padding: 0;
+  font-family: text.$font-family-heading;
+  font-size: text.$font-size-small;
+  font-weight: text.$font-bold;
+  color: color.$primary-color;
+  cursor: pointer;
 
   &:hover {
-    background-color: $primary-color-hover;
-    color: $text-on-primary;
+    text-decoration: underline;
   }
 }

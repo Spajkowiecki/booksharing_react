@@ -1,4 +1,4 @@
-import React, { useContext, useState } from "react";
+import React, { useContext } from "react";
 import styles from "./Authorization.module.scss";
 import Login from "../Login/Login";
 import Register from "../Register/Register";
@@ -9,31 +9,35 @@ const Authorization = () => {
 
   return (
     <div className={styles.background}>
-      <div className={styles.content}>
+      <div className={styles.card}>
         {process ? (
-          <div>
+          <>
             <Login />
-            <button
-              className={styles.switchButton}
-              onClick={() => {
-                setProcess((prev) => !prev);
-              }}
-            >
-              Create Account
-            </button>
-          </div>
+            <p className={styles.switchText}>
+              Nie masz jeszcze konta?{" "}
+              <button
+                type="button"
+                className={styles.switchButton}
+                onClick={() => setProcess(false)}
+              >
+                Załóż konto
+              </button>
+            </p>
+          </>
         ) : (
-          <div>
+          <>
             <Register />
-            <button
-              className={styles.switchButton}
-              onClick={() => {
-                setProcess((prev) => !prev);
-              }}
-            >
-              Login to
-            </button>
-          </div>
+            <p className={styles.switchText}>
+              Masz już konto?{" "}
+              <button
+                type="button"
+                className={styles.switchButton}
+                onClick={() => setProcess(true)}
+              >
+                Zaloguj się
+              </button>
+            </p>
+          </>
         )}
       </div>
     </div>

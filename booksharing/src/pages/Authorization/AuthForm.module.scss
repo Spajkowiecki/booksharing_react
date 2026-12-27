@@ -1,0 +1,106 @@
+@use "../../styles/abstracts/colors" as color;
+@use "../../styles/abstracts/typography" as text;
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 28px;
+}
+
+.title {
+  font-family: text.$font-family-heading;
+  font-size: 28px;
+  font-weight: text.$font-extrabold;
+  letter-spacing: text.$letter-spacing-tight;
+  color: color.$text-primary;
+}
+
+.subtitle {
+  font-size: text.$font-size-small;
+  color: color.$text-secondary;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: text.$font-size-small;
+  font-weight: text.$font-medium;
+  color: color.$text-primary;
+}
+
+.input {
+  padding: 12px 14px;
+  border: 1.5px solid color.$border-color;
+  border-radius: 10px;
+  background-color: color.$main-bg-color;
+  color: color.$text-primary;
+  font-size: text.$font-size-medium;
+  transition: 0.15s ease;
+
+  &:focus {
+    outline: none;
+    border-color: color.$primary-color;
+    background-color: color.$elements-bg;
+  }
+}
+
+/* podpowiedz pod polem hasla */
+.hint {
+  font-size: text.$font-size-extra-small;
+  font-weight: text.$font-normal;
+  color: color.$text-secondary;
+}
+
+.submit {
+  margin-top: 6px;
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  background-color: color.$primary-color;
+  color: color.$text-on-primary;
+  font-family: text.$font-family-heading;
+  font-size: text.$font-size-medium;
+  font-weight: text.$font-bold;
+  cursor: pointer;
+  transition: 0.15s ease;
+
+  &:hover {
+    background-color: color.$primary-color-hover;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+/* komunikat bledu */
+.error {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background-color: color.$error-bg;
+  color: color.$text-error;
+  font-size: text.$font-size-small;
+
+  ul {
+    padding-left: 18px;
+    list-style: disc;
+  }
+}
+
+/* komunikat sukcesu */
+.success {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background-color: #e7f4ee;
+  color: #1f5a40;
+  font-size: text.$font-size-small;
+}
