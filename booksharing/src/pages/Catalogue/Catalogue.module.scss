@@ -1,0 +1,94 @@
+@use "../../styles/abstracts/colors" as color;
+@use "../../styles/abstracts/typography" as text;
+@use "../../styles/abstracts/variables" as var;
+
+.page {
+  max-width: var.$container-max-width;
+  margin: 0 auto;
+  padding: 40px 32px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.title {
+  font-family: text.$font-family-heading;
+  font-size: text.$font-size-heading-medium;
+  font-weight: text.$font-extrabold;
+  letter-spacing: text.$letter-spacing-tight;
+  color: color.$text-primary;
+}
+
+.subtitle {
+  color: color.$text-secondary;
+}
+
+/* wyszukiwarka */
+.searchForm {
+  display: flex;
+  gap: 10px;
+  max-width: 560px;
+}
+
+.searchInput {
+  flex: 1;
+  padding: 12px 14px;
+  border: 1.5px solid color.$border-color;
+  border-radius: 10px;
+  background-color: color.$elements-bg;
+  font-size: text.$font-size-medium;
+
+  &:focus {
+    outline: none;
+    border-color: color.$primary-color;
+  }
+}
+
+.searchButton {
+  padding: 12px 22px;
+  border: none;
+  border-radius: 10px;
+  background-color: color.$primary-color;
+  color: color.$text-on-primary;
+  font-family: text.$font-family-heading;
+  font-weight: text.$font-bold;
+  cursor: pointer;
+
+  &:hover {
+    background-color: color.$primary-color-hover;
+  }
+}
+
+/* napis widoczny tylko dla czytnikow ekranu */
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* siatka ksiazek */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.info {
+  color: color.$text-secondary;
+}
+
+.error {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background-color: color.$error-bg;
+  color: color.$text-error;
+}

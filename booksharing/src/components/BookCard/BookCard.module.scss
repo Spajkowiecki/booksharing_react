@@ -1,0 +1,131 @@
+@use "../../styles/abstracts/colors" as color;
+@use "../../styles/abstracts/typography" as text;
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid color.$border-color;
+  border-radius: 16px;
+  background-color: color.$elements-bg;
+}
+
+/* okladka */
+.cover {
+  aspect-ratio: 3 / 4;
+  border-radius: 10px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #ffffff;
+}
+
+/* prawdziwa okladka z Google Books */
+.coverImage {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 10px;
+  background-color: color.$main-bg-color;
+}
+
+.coverTitle {
+  font-family: text.$font-family-heading;
+  font-size: 22px;
+  font-weight: text.$font-extrabold;
+  line-height: 1.1;
+}
+
+.coverAuthor {
+  font-size: 12px;
+  letter-spacing: text.$letter-spacing-small;
+  text-transform: uppercase;
+}
+
+/* dane pod okladka */
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0 4px 4px;
+}
+
+.title {
+  font-family: text.$font-family-heading;
+  font-size: 16px;
+  font-weight: text.$font-bold;
+  color: color.$text-primary;
+}
+
+.author {
+  font-size: text.$font-size-small;
+  color: color.$text-secondary;
+}
+
+.owner {
+  font-size: text.$font-size-extra-small;
+  color: color.$text-secondary;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.tag {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: text.$font-size-extra-small;
+  font-weight: text.$font-medium;
+}
+
+.status {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: text.$font-size-extra-small;
+  font-weight: text.$font-medium;
+  background-color: color.$main-bg-color;
+  color: color.$text-secondary;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  padding: 0 4px 4px;
+}
+
+/* KOLORY TYPOW OFERT
+   .cover dostaje mocny kolor, .tag jasne tlo i ciemny tekst */
+.cover.lend {
+  background-color: color.$accent-blue;
+}
+.cover.exchange {
+  background-color: color.$accent-green;
+}
+.cover.sell {
+  background-color: color.$accent-purple;
+}
+.cover.free {
+  background-color: color.$accent-orange;
+}
+
+.tag.lend {
+  background-color: color.$accent-blue-light;
+  color: color.$accent-blue;
+}
+.tag.exchange {
+  background-color: color.$accent-green-light;
+  color: color.$accent-green;
+}
+.tag.sell {
+  background-color: color.$accent-purple-light;
+  color: color.$accent-purple;
+}
+.tag.free {
+  background-color: color.$accent-orange-light;
+  color: color.$accent-orange;
+}
