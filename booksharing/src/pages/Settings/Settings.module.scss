@@ -1,0 +1,115 @@
+@use "../../styles/abstracts/colors" as color;
+@use "../../styles/abstracts/typography" as text;
+@use "../../styles/abstracts/variables" as var;
+
+.page {
+  max-width: 880px;
+  padding: 40px 32px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.title {
+  font-family: text.$font-family-heading;
+  font-size: text.$font-size-heading-medium;
+  font-weight: text.$font-extrabold;
+  letter-spacing: text.$letter-spacing-tight;
+  color: color.$text-primary;
+}
+
+.subtitle {
+  color: color.$text-secondary;
+}
+
+/* jedna karta = jedna sekcja ustawien (miasto, haslo, usuniecie konta) */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  border: 1px solid color.$border-color;
+  border-radius: var.$border-radius-medium;
+  background-color: color.$elements-bg;
+}
+
+.cardTitle {
+  font-family: text.$font-family-heading;
+  font-size: text.$font-size-heading-small;
+  font-weight: text.$font-bold;
+  color: color.$text-primary;
+}
+
+.cardText {
+  max-width: 620px;
+  font-size: text.$font-size-small;
+  color: color.$text-secondary;
+}
+
+.form {
+  display: flex;
+  gap: 10px;
+  max-width: 480px;
+}
+
+.input {
+  flex: 1;
+  padding: 11px 14px;
+  border: 1.5px solid color.$border-color;
+  border-radius: var.$border-radius-small;
+  font-size: text.$font-size-medium;
+
+  &:focus {
+    outline: none;
+    border-color: color.$primary-color;
+  }
+}
+
+.button {
+  padding: 11px 22px;
+  border: none;
+  border-radius: var.$border-radius-small;
+  background-color: color.$primary-color;
+  color: color.$text-on-primary;
+  font-family: text.$font-family-heading;
+  font-weight: text.$font-bold;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    background-color: color.$primary-color-hover;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.success {
+  color: color.$accent-green;
+  font-size: text.$font-size-small;
+  font-weight: text.$font-medium;
+}
+
+.error {
+  padding: 10px 12px;
+  border-radius: var.$border-radius-small;
+  background-color: color.$error-bg;
+  color: color.$text-error;
+  font-size: text.$font-size-small;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

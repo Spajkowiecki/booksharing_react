@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import styles from "./BookCard.module.scss";
 
 //nazwy typow ofert po polsku (w bazie sa po angielsku)
@@ -25,27 +26,35 @@ const BookCard = ({ book, showOwner, showStatus, children }) => {
 
   return (
     <article className={styles.card}>
-      {/* okladka - jak jest z Google to obrazek, jak nie ma to kolorowy prostokat */}
-      {book.cover_url ? (
-        <img
-          className={styles.coverImage}
-          src={book.cover_url}
-          alt={`Okładka książki ${book.title}`}
-          loading="lazy"
-        />
-      ) : (
-        <div className={`${styles.cover} ${styles[book.offer_type]}`}>
-          <span className={styles.coverTitle}>{book.title}</span>
-          <span className={styles.coverAuthor}>{book.author}</span>
-        </div>
-      )}
+      {/* okladka i tytul to LINK do szczegolow (przyciski Edytuj/Usun zostaja osobno) */}
+      <Link to={`/books/${book.id}`} className={styles.link}>
+        {/* okladka - jak jest z Google to obrazek, jak nie ma to kolorowy prostokat */}
+        {book.cover_url ? (
+          <img
+            className={styles.coverImage}
+            src={book.cover_url}
+            alt={`Okładka książki ${book.title}`}
+            loading="lazy"
+          />
+        ) : (
+          <div className={`${styles.cover} ${styles[book.offer_type]}`}>
+            <span className={styles.coverTitle}>{book.title}</span>
+            <span className={styles.coverAuthor}>{book.author}</span>
+          </div>
+        )}
+      </Link>
 
       <div className={styles.info}>
-        <h3 className={styles.title}>{book.title}</h3>
+        <Link to={`/books/${book.id}`} className={styles.link}>
+          <h3 className={styles.title}>{book.title}</h3>
+        </Link>
         <p className={styles.author}>{book.author}</p>
 
         {showOwner && (
-          <p className={styles.owner}>Udostępnia: {book.owner_username}</p>
+          <p className={styles.owner}>
+            Udostępnia: {book.owner_username}
+            {book.owner_city && ` · ${book.owner_city}`}
+          </p>
         )}
 
         <div className={styles.tags}>

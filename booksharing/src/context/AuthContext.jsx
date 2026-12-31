@@ -71,7 +71,16 @@ const AuthContext = ({ children }) => {
   };
 
   return (
-    <CurrentUserContext value={{ user, login, logout, loading }}>
+    //updateCurrentUser - np. po zmianie miasta w ustawieniach, zeby nie robic znowu /me
+    <CurrentUserContext
+      value={{
+        user,
+        login,
+        logout,
+        loading,
+        updateCurrentUser: setCurrentUser,
+      }}
+    >
       {children}
     </CurrentUserContext>
   );

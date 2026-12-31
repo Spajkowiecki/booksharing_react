@@ -13,6 +13,8 @@ import Contact from "../Contact/Contact";
 import About from "../About/About";
 import Authorization from "../Authorization/Authorization";
 import UserDashboard from "../UserDashboard/UserDashboard";
+import BookDetails from "../BookDetails/BookDetails";
+import UserLibrary from "../UserLibrary/UserLibrary";
 import { CurrentUserContext } from "../../context/AuthContext";
 import ProtectedRoute from "../../components/ProtectedRoute/ProtectedRoute";
 
@@ -28,6 +30,10 @@ const AppContent = () => {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/catalogue" element={<Catalogue />} />
+          {/* szczegoly ksiazki - PUBLIC, kazdy moze obejrzec */}
+          <Route path="/books/:id" element={<BookDetails />} />
+          {/* biblioteka usera - PUBLIC */}
+          <Route path="/users/:id" element={<UserLibrary />} />
           <Route
             path="/myBooks"
             element={
