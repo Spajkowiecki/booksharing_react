@@ -1,0 +1,178 @@
+@use "../../styles/abstracts/colors" as color;
+@use "../../styles/abstracts/typography" as text;
+@use "../../styles/abstracts/variables" as var;
+
+/* karta prosby: okladka po lewej, dane po prawej */
+.card {
+  display: flex;
+  gap: 18px;
+  padding: 16px;
+  border: 1px solid color.$border-color;
+  border-radius: var.$border-radius-medium;
+  background-color: color.$elements-bg;
+}
+
+/* zakonczone - wyszarzone, zeby aktywne bylo widac od razu */
+.finished {
+  opacity: 0.6;
+}
+
+.coverLink {
+  flex-shrink: 0;
+}
+
+.cover,
+.noCover {
+  width: 72px;
+  height: 104px;
+  border-radius: 8px;
+}
+
+.cover {
+  object-fit: cover;
+  background-color: color.$main-bg-color;
+}
+
+.noCover {
+  padding: 8px;
+  display: flex;
+  align-items: flex-end;
+  background-color: color.$accent-blue;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: text.$font-bold;
+  line-height: 1.2;
+  overflow: hidden;
+}
+
+.body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0; // zeby dlugi tytul sie zawijal, a nie rozpychal karte
+}
+
+.topRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.title {
+  font-family: text.$font-family-heading;
+  font-size: text.$font-size-large;
+  font-weight: text.$font-bold;
+  color: color.$text-primary;
+  text-decoration: none;
+
+  &:hover {
+    color: color.$primary-color;
+  }
+}
+
+.meta,
+.person,
+.exchange,
+.email {
+  font-size: text.$font-size-small;
+  color: color.$text-secondary;
+}
+
+.personLink {
+  color: color.$text-primary;
+  font-weight: text.$font-medium;
+
+  &:hover {
+    color: color.$primary-color;
+  }
+}
+
+.message {
+  padding: 8px 12px;
+  border-left: 3px solid color.$primary-color-light;
+  background-color: color.$main-bg-color;
+  font-style: italic;
+  color: color.$text-primary;
+  white-space: pre-line;
+}
+
+.email a {
+  color: color.$primary-color;
+  font-weight: text.$font-medium;
+}
+
+/* STATUS - kolorowa pigulka */
+.status {
+  flex-shrink: 0;
+  padding: 4px 10px;
+  border-radius: var.$border-radius-full;
+  font-size: text.$font-size-extra-small;
+  font-weight: text.$font-bold;
+  background-color: color.$main-bg-color;
+  color: color.$text-secondary;
+}
+
+.pending {
+  background-color: color.$accent-orange-light;
+  color: color.$accent-orange;
+}
+
+.accepted,
+.completed {
+  background-color: color.$accent-green-light;
+  color: color.$accent-green;
+}
+
+.rejected {
+  background-color: color.$error-bg;
+  color: color.$text-error;
+}
+
+/* PRZYCISKI */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+
+  &:empty {
+    display: none;
+  }
+}
+
+.acceptButton,
+.rejectButton {
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: text.$font-size-small;
+  font-weight: text.$font-bold;
+  cursor: pointer;
+  transition: background-color var.$transition-fast;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.acceptButton {
+  border: none;
+  background-color: color.$primary-color;
+  color: color.$text-on-primary;
+
+  &:hover:not(:disabled) {
+    background-color: color.$primary-color-hover;
+  }
+}
+
+.rejectButton {
+  border: 1.5px solid color.$text-error;
+  background-color: color.$elements-bg;
+  color: color.$text-error;
+
+  &:hover:not(:disabled) {
+    background-color: color.$error-bg;
+  }
+}

@@ -1,5 +1,5 @@
-import { useContext } from "react";
-import { NavLink } from "react-router-dom";
+import { useContext, useEffect, useState } from "react";
+import { NavLink, useLocation } from "react-router-dom";
 import Icon from "../Icon/Icon";
 import styles from "./Navigation.module.scss";
 import { CurrentUserContext } from "../../context/AuthContext";
@@ -47,6 +47,40 @@ const userLinks = [
 
 const Navigation = ({ vertical }) => {
   const { user } = useContext(CurrentUserContext);
+  const location = useLocation();
+
+  //ile prosb o moje ksiazki czeka na odpowiedz - licznik przy "Moje udostepnienia"
+  const [pendingCount, setPendingCount] = useState(0);
+
+  //sprawdzam przy kazdej zmianie strony (np. po przyjeciu prosby licznik sie zmniejszy)
+  //TODO: jak bedzie czat na websocketach to licznik moze przychodzic na zywo
+  useEffect(() => {
+    if (!user) {
+      setPendingCount(0);
+      return;
+    }
+
+    const getPendingCount = async () => {
+      try {
+        const response = await fetch(
+          "http://localhost:3000/api/requests/incoming/count",
+          {
+            credentials: "include",
+          },
+        );
+        const result = await response.json();
+
+        if (result.response === true) {
+          setPendingCount(result.count);
+        }
+      } catch (error) {
+        //licznik to tylko dodatek - jak nie dziala to po prostu go nie pokazuje
+        console.log("[PENDING COUNT ERROR]", error.message);
+      }
+    };
+
+    getPendingCount();
+  }, [user, location.pathname]);
 
   //jezeli uzytkownik jest zalogowany to pokazujemy jego menu
   const links = user ? userLinks : publicLinks;
@@ -65,6 +99,14 @@ const Navigation = ({ vertical }) => {
             >
               <Icon options={link.iconOptions} iconName={link.icon} />
               {link.label}
+              {link.to === "/mySharings" && pendingCount > 0 && (
+                <span
+                  className={styles.badge}
+                  aria-label={`${pendingCount} nowe prośby`}
+                >
+                  {pendingCount}
+                </span>
+              )}
             </NavLink>
           </li>
         ))}

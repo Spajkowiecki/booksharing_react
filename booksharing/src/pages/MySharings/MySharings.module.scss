@@ -1,0 +1,106 @@
+@use "../../styles/abstracts/colors" as color;
+@use "../../styles/abstracts/typography" as text;
+@use "../../styles/abstracts/variables" as var;
+
+.page {
+  max-width: 920px;
+  padding: 40px 32px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.title {
+  font-family: text.$font-family-heading;
+  font-size: text.$font-size-heading-medium;
+  font-weight: text.$font-extrabold;
+  letter-spacing: text.$letter-spacing-tight;
+  color: color.$text-primary;
+}
+
+.subtitle {
+  color: color.$text-secondary;
+}
+
+/* ZAKLADKI - tak samo jak w katalogu */
+.tabs {
+  display: inline-flex;
+  align-self: flex-start;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background-color: color.$primary-color-light;
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 9px;
+  background: none;
+  color: color.$text-secondary;
+  font-family: text.$font-family-heading;
+  font-weight: text.$font-bold;
+  cursor: pointer;
+
+  &:hover {
+    color: color.$primary-color;
+  }
+}
+
+.activeTab {
+  background-color: color.$elements-bg;
+  color: color.$primary-color;
+  box-shadow: 0 2px 8px color.$shadow-color-soft;
+}
+
+/* licznik nowych prosb */
+.badge {
+  min-width: 22px;
+  padding: 2px 7px;
+  border-radius: var.$border-radius-full;
+  background-color: color.$accent-orange;
+  color: #ffffff;
+  font-size: 12px;
+}
+
+.badgeLight {
+  padding: 2px 7px;
+  border-radius: var.$border-radius-full;
+  background-color: color.$main-bg-color;
+  color: color.$text-secondary;
+  font-size: 12px;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.empty {
+  padding: 40px;
+  text-align: center;
+  border: 2px dashed color.$border-color;
+  border-radius: var.$border-radius-medium;
+  color: color.$text-secondary;
+}
+
+.info {
+  color: color.$text-secondary;
+}
+
+.error {
+  padding: 12px 14px;
+  border-radius: var.$border-radius-small;
+  background-color: color.$error-bg;
+  color: color.$text-error;
+}

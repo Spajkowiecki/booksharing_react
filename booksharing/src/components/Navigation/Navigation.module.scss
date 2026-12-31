@@ -50,3 +50,16 @@
     }
   }
 }
+
+/* licznik nowych prosb przy "Moje udostepnienia" - dosuniety do prawej */
+.badge {
+  margin-left: auto;
+  min-width: 22px;
+  padding: 2px 7px;
+  border-radius: var.$border-radius-full;
+  background-color: color.$accent-orange;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: text.$font-bold;
+  text-align: center;
+}
