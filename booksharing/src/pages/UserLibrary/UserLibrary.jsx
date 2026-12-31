@@ -20,9 +20,7 @@ function UserLibrary() {
       setErrorMessage("");
 
       try {
-        const response = await fetch(
-          `http://localhost:3000/api/users/${id}/books`,
-        );
+        const response = await fetch(`/api/users/${id}/books`);
         const result = await response.json();
         console.log("[USER LIBRARY]", result);
 

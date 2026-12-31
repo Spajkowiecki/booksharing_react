@@ -3,6 +3,7 @@ import { NavLink, useLocation } from "react-router-dom";
 import Icon from "../Icon/Icon";
 import styles from "./Navigation.module.scss";
 import { CurrentUserContext } from "../../context/AuthContext";
+import { socket } from "../../socket";
 
 //ikony z naszego sprite'a: wiekszosc rysujemy wypelnieniem (fill), search obrysem (stroke)
 const fillIcon = { fill: "currentColor", stroke: "none" };
@@ -53,7 +54,6 @@ const Navigation = ({ vertical }) => {
   const [pendingCount, setPendingCount] = useState(0);
 
   //sprawdzam przy kazdej zmianie strony (np. po przyjeciu prosby licznik sie zmniejszy)
-  //TODO: jak bedzie czat na websocketach to licznik moze przychodzic na zywo
   useEffect(() => {
     if (!user) {
       setPendingCount(0);
@@ -62,12 +62,9 @@ const Navigation = ({ vertical }) => {
 
     const getPendingCount = async () => {
       try {
-        const response = await fetch(
-          "http://localhost:3000/api/requests/incoming/count",
-          {
-            credentials: "include",
-          },
-        );
+        const response = await fetch("/api/requests/incoming/count", {
+          credentials: "include",
+        });
         const result = await response.json();
 
         if (result.response === true) {
@@ -80,6 +77,14 @@ const Navigation = ({ vertical }) => {
     };
 
     getPendingCount();
+
+    //NA ZYWO: backend daje znac, ze cos sie zmienilo w prosbach -> odswiezam licznik
+    socket.on("requests_changed", getPendingCount);
+
+    //sprzatanie - bez tego przy kazdej zmianie strony dokladalby sie kolejny listener
+    return () => {
+      socket.off("requests_changed", getPendingCount);
+    };
   }, [user, location.pathname]);
 
   //jezeli uzytkownik jest zalogowany to pokazujemy jego menu

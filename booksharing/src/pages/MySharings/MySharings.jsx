@@ -30,10 +30,10 @@ function MySharings() {
 
     try {
       const [incomingResponse, outgoingResponse] = await Promise.all([
-        fetch("http://localhost:3000/api/requests/incoming", {
+        fetch("/api/requests/incoming", {
           credentials: "include",
         }),
-        fetch("http://localhost:3000/api/requests/outgoing", {
+        fetch("/api/requests/outgoing", {
           credentials: "include",
         }),
       ]);
@@ -74,7 +74,7 @@ function MySharings() {
 
     try {
       const response = await fetch(
-        `http://localhost:3000/api/requests/${request.id}/status`,
+        `/api/requests/${request.id}/status`,
         {
           method: "PUT",
           headers: { "Content-Type": "application/json" },

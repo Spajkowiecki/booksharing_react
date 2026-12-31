@@ -21,7 +21,7 @@ function Settings() {
     setIsSending(true);
 
     try {
-      const response = await fetch("http://localhost:3000/api/users/me/city", {
+      const response = await fetch("/api/users/me/city", {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         credentials: "include",

@@ -43,7 +43,7 @@ function BookDetails() {
       setErrorMessage("");
 
       try {
-        const response = await fetch("http://localhost:3000/api/books/" + id);
+        const response = await fetch("/api/books/" + id);
         const result = await response.json();
         console.log("[BOOK DETAILS]", result);
 
@@ -77,7 +77,7 @@ function BookDetails() {
     }
 
     try {
-      const response = await fetch("http://localhost:3000/api/books/my", {
+      const response = await fetch("/api/books/my", {
         credentials: "include",
       });
       const result = await response.json();
@@ -104,7 +104,7 @@ function BookDetails() {
     setIsSending(true);
 
     try {
-      const response = await fetch("http://localhost:3000/api/requests", {
+      const response = await fetch("/api/requests", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         credentials: "include",

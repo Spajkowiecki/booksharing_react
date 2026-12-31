@@ -1,4 +1,5 @@
 import React, { createContext, useEffect, useState } from "react";
+import { socket } from "../socket";
 
 export const CurrentUserContext = createContext(null);
 
@@ -10,7 +11,7 @@ const AuthContext = ({ children }) => {
   useEffect(() => {
     async function checkSession() {
       try {
-        const response = await fetch("http://localhost:3000/api/users/me", {
+        const response = await fetch("/api/users/me", {
           method: "GET",
           credentials: "include",
         });
@@ -34,9 +35,20 @@ const AuthContext = ({ children }) => {
     checkSession();
   }, []);
 
+  //SOCKET.IO - zalogowany = polaczony, wylogowany = rozlaczony
+  //przy zmianie usera (np. przelogowanie) rozlaczam i lacze od nowa, zeby socket mial NOWA sesje
+  useEffect(() => {
+    if (user) {
+      socket.disconnect();
+      socket.connect();
+    } else {
+      socket.disconnect();
+    }
+  }, [user?.id]);
+
   //logowanie
   const login = async (email, password) => {
-    const response = await fetch("http://localhost:3000/api/users/login", {
+    const response = await fetch("/api/users/login", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -55,7 +67,7 @@ const AuthContext = ({ children }) => {
   //wylogowanie - najpierw niszczymy sesje na backendzie, potem czyscimy stan
   const logout = async () => {
     try {
-      const response = await fetch("http://localhost:3000/api/users/logout", {
+      const response = await fetch("/api/users/logout", {
         method: "POST",
         credentials: "include",
       });

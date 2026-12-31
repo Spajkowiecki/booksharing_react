@@ -19,19 +19,19 @@ const BookForm = ({ bookToEdit, onSaved, onCancel }) => {
 
   //krok 2 - dane oferty, przy edycji startujemy od tego co jest w bazie
   const [offerType, setOfferType] = useState(
-    isEditing ? bookToEdit.offer_type : "lend"
+    isEditing ? bookToEdit.offer_type : "lend",
   );
   const [price, setPrice] = useState(
-    isEditing && bookToEdit.price ? bookToEdit.price : ""
+    isEditing && bookToEdit.price ? bookToEdit.price : "",
   );
   const [description, setDescription] = useState(
-    isEditing && bookToEdit.description ? bookToEdit.description : ""
+    isEditing && bookToEdit.description ? bookToEdit.description : "",
   );
   const [review, setReview] = useState(
-    isEditing && bookToEdit.review ? bookToEdit.review : ""
+    isEditing && bookToEdit.review ? bookToEdit.review : "",
   );
   const [rating, setRating] = useState(
-    isEditing && bookToEdit.rating ? String(bookToEdit.rating) : ""
+    isEditing && bookToEdit.rating ? String(bookToEdit.rating) : "",
   );
 
   const [errors, setErrors] = useState([]);
@@ -52,9 +52,8 @@ const BookForm = ({ bookToEdit, onSaved, onCancel }) => {
 
     try {
       const response = await fetch(
-        "http://localhost:3000/api/books/lookup?isbn=" +
-          encodeURIComponent(isbn),
-        { credentials: "include" }
+        "/api/books/lookup?isbn=" + encodeURIComponent(isbn),
+        { credentials: "include" },
       );
       const result = await response.json();
       console.log("[LOOKUP]", result);
@@ -92,11 +91,11 @@ const BookForm = ({ bookToEdit, onSaved, onCancel }) => {
       price: offerType === "sell" ? Number(price) : null,
     };
 
-    let url = "http://localhost:3000/api/books";
+    let url = "/api/books";
     let method = "POST";
 
     if (isEditing) {
-      url = "http://localhost:3000/api/books/" + bookToEdit.id;
+      url = "/api/books/" + bookToEdit.id;
       method = "PUT";
     } else {
       bookData.isbn = preview.isbn;
@@ -315,8 +314,8 @@ const BookForm = ({ bookToEdit, onSaved, onCancel }) => {
             {isSending
               ? "Zapisuję..."
               : isEditing
-              ? "Zapisz zmiany"
-              : "Dodaj do moich książek"}
+                ? "Zapisz zmiany"
+                : "Dodaj do moich książek"}
           </button>
         </form>
       )}

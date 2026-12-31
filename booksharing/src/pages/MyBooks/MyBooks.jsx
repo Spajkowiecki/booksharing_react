@@ -18,7 +18,7 @@ function MyBooks() {
     setErrorMessage("");
 
     try {
-      const response = await fetch("http://localhost:3000/api/books/my", {
+      const response = await fetch("/api/books/my", {
         credentials: "include",
       });
       const result = await response.json();
@@ -49,13 +49,10 @@ function MyBooks() {
     }
 
     try {
-      const response = await fetch(
-        "http://localhost:3000/api/books/" + book.id,
-        {
-          method: "DELETE",
-          credentials: "include",
-        }
-      );
+      const response = await fetch("/api/books/" + book.id, {
+        method: "DELETE",
+        credentials: "include",
+      });
       const result = await response.json();
       console.log("[DELETE BOOK]", result);
 

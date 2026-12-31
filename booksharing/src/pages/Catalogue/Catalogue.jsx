@@ -31,7 +31,7 @@ function Catalogue() {
     setErrorMessage("");
 
     try {
-      let url = "http://localhost:3000/api/books";
+      let url = "/api/books";
       if (searchText) {
         url = url + "?search=" + encodeURIComponent(searchText);
       }
@@ -65,7 +65,7 @@ function Catalogue() {
 
     try {
       const url =
-        "http://localhost:3000/api/books/google?q=" +
+        "/api/books/google?q=" +
         encodeURIComponent(searchText) +
         "&field=" +
         searchField +
@@ -83,7 +83,10 @@ function Catalogue() {
           //google czasem powtarza ksiazki miedzy stronami -> wywalam duplikaty po googleBooksId
           setGoogleBooks((oldBooks) => {
             const newBooks = result.books.filter(
-              (book) => !oldBooks.some((old) => old.googleBooksId === book.googleBooksId)
+              (book) =>
+                !oldBooks.some(
+                  (old) => old.googleBooksId === book.googleBooksId,
+                ),
             );
             return [...oldBooks, ...newBooks];
           });
